@@ -1,0 +1,47 @@
+{
+  "acceptance_ids": [
+    "AT-ER"
+  ],
+  "depends_on": [
+    "T-US",
+    "T-JP",
+    "T-CN",
+    "T-EVID"
+  ],
+  "id": "T-ER",
+  "implementation": [
+    {
+      "bytes": 33901,
+      "path": "entity_workbench.py",
+      "root": "repo",
+      "sha256": "320781b63f3425a3b13ac439e8f4efff3ee7a1618dbb17f84e8ebbe3a58e28ef"
+    },
+    {
+      "bytes": 83431,
+      "path": "discovery_ext.py",
+      "root": "repo",
+      "sha256": "eebc0670e53ce36bb780e87ff921fc2903505f6c770e9c3cee8423395dfbcaa2"
+    },
+    {
+      "bytes": 3593,
+      "path": "fixtures/pivotal_pubmed_projection.json",
+      "root": "repo",
+      "sha256": "50e0916e3049310aaec7e6e37044e4512325c3e594598e35e62858f3c5a84dfe"
+    },
+    {
+      "bytes": 12944,
+      "path": "test_entity_workbench.py",
+      "root": "repo",
+      "sha256": "2c533161755375253695f410a1f49759ddbbc6e79302ab41c07b88c922ab5959"
+    }
+  ],
+  "owner_role": "discovery",
+  "paths": [
+    "domain/identity",
+    "validation/ER"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Идентичность актива, исследования и семейства",
+  "version": "sha256:1513928e9e4297de95f33461f33992d26133791d189af1125f2926a19e95b92f"
+}

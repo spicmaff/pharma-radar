@@ -1,0 +1,369 @@
+{
+  "schema": "retrieval-controls/1",
+  "created_at": "2026-12-04",
+  "provenance": "Hand-selected public sentinel records identified from primary registry and original publication pages before executing the new retrieval. This is not a representative sample or an exhaustive relevance set.",
+  "metrics_scope": "Known-item coverage only. Retrieval count is not relevant-study count. Concept discovery queries must not receive expected identifiers. Identifier linking is evaluated separately.",
+  "cases": [
+    {
+      "id": "jp_ipsc_parkinson",
+      "strata": [
+        "Japan",
+        "early_phase",
+        "cell_therapy",
+        "national_registry"
+      ],
+      "name": "iPSC",
+      "aliases": [
+        "induced pluripotent stem cells",
+        "dopaminergic progenitors"
+      ],
+      "condition": "Parkinson Disease",
+      "terms": [
+        "Parkinson",
+        "dopaminergic"
+      ],
+      "query": "iPSC Parkinson",
+      "registry_ids": [
+        "UMIN000033564",
+        "jRCT2090220384"
+      ],
+      "publications": [
+        {
+          "pmid": "40240591",
+          "pmcid": "PMC12095070",
+          "doi": "10.1038/s41586-025-08700-0",
+          "title": "Phase I/II trial of iPS-cell-derived dopaminergic cells for Parkinson's disease",
+          "publication_date": "2025-04-16"
+        }
+      ],
+      "expected_phase": "PHASE1/PHASE2",
+      "evidence_urls": [
+        "https://www.nature.com/articles/s41586-025-08700-0",
+        "https://pubmed.ncbi.nlm.nih.gov/40240591/",
+        "https://rctportal.mhlw.go.jp/en/detail?trial_id=UMIN000033564"
+      ],
+      "note": "Two national registry identifiers refer to one study; do not merge its publication with the trial record. National systematic download requires access review."
+    },
+    {
+      "id": "jp_ipsc_cornea",
+      "strata": [
+        "Japan",
+        "first_in_human",
+        "cell_therapy",
+        "national_registry"
+      ],
+      "name": "iCEPS",
+      "aliases": [
+        "corneal epithelial cell sheets",
+        "induced pluripotent stem cells"
+      ],
+      "condition": "limbal stem-cell deficiency",
+      "terms": [
+        "corneal",
+        "limbal"
+      ],
+      "query": "induced pluripotent stem cell corneal epithelium",
+      "registry_ids": [
+        "UMIN000036539"
+      ],
+      "publications": [
+        {
+          "pmid": "39522528",
+          "pmcid": "PMC11694011",
+          "doi": "10.1016/S0140-6736(24)01764-1",
+          "title": "Induced pluripotent stem-cell-derived corneal epithelium for transplant surgery: a single-arm, open-label, first-in-human interventional study in Japan",
+          "publication_date": "2024-11-07"
+        }
+      ],
+      "expected_phase": null,
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39522528/",
+        "https://rctportal.mhlw.go.jp/en/detail?trial_id=UMIN000036539"
+      ],
+      "note": "First-in-human is explicit in the report; no numeric phase is inferred from that wording."
+    },
+    {
+      "id": "cn_cipsc_islets",
+      "strata": [
+        "China",
+        "PHASE1",
+        "cell_therapy",
+        "national_registry"
+      ],
+      "name": "CiPSC",
+      "aliases": [
+        "chemically induced pluripotent stem",
+        "islets"
+      ],
+      "condition": "type 1 diabetes",
+      "terms": [
+        "type 1 diabetes",
+        "islets"
+      ],
+      "query": "chemically induced pluripotent stem cell islets",
+      "registry_ids": [
+        "ChiCTR2300072200"
+      ],
+      "publications": [
+        {
+          "pmid": "39326417",
+          "doi": "10.1016/j.cell.2024.09.004",
+          "title": "Transplantation of chemically induced pluripotent stem-cell-derived islets under abdominal anterior rectus sheath in a type 1 diabetes patient",
+          "publication_date": "2024-09-25"
+        }
+      ],
+      "expected_phase": "PHASE1",
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39326417/",
+        "https://www.chictr.org.cn/showprojEN.html?proj=192835"
+      ],
+      "note": "The original publication explicitly supplies the ChiCTR ID; the national registry page was not accessible through the research browser and is not counted as integrated."
+    },
+    {
+      "id": "cn_cart_sle",
+      "strata": [
+        "China",
+        "PHASE1",
+        "cell_therapy"
+      ],
+      "name": "CD19",
+      "aliases": [
+        "BCMA",
+        "CAR-T"
+      ],
+      "condition": "systemic lupus erythematosus",
+      "terms": [
+        "systemic lupus erythematosus",
+        "lupus"
+      ],
+      "query": "CD19 BCMA systemic lupus erythematosus",
+      "registry_ids": [
+        "NCT05030779"
+      ],
+      "publications": [
+        {
+          "pmid": "40993243",
+          "doi": "10.1038/s41591-025-03937-8",
+          "title": "Co-infusion of CD19-targeting and BCMA-targeting CAR-T cells for treatment-refractory systemic lupus erythematosus: a phase 1 trial",
+          "publication_date": "2025-09-24"
+        }
+      ],
+      "expected_phase": "PHASE1",
+      "evidence_urls": [
+        "https://www.nature.com/articles/s41591-025-03937-8",
+        "https://pubmed.ncbi.nlm.nih.gov/40993243/",
+        "https://clinicaltrials.gov/study/NCT05030779"
+      ],
+      "note": "CD19/BCMA are target concepts for search, not an asserted unique drug identity. Country must be read from registry location metadata, not article language."
+    },
+    {
+      "id": "rare_beta_thalassemia",
+      "strata": [
+        "rare_disease",
+        "gene_therapy",
+        "cell_therapy"
+      ],
+      "name": "betibeglogene autotemcel",
+      "aliases": [
+        "beti-cel",
+        "LentiGlobin",
+        "BB305"
+      ],
+      "condition": "beta thalassemia",
+      "terms": [
+        "thalassemia"
+      ],
+      "query": "betibeglogene autotemcel thalassemia",
+      "registry_ids": [
+        "NCT02906202"
+      ],
+      "publications": [
+        {
+          "pmid": "34891223",
+          "doi": "10.1056/NEJMoa2113206",
+          "title": "Betibeglogene Autotemcel Gene Therapy for Non-beta0/beta0 Genotype beta-Thalassemia",
+          "publication_date": "2021-12-11"
+        }
+      ],
+      "expected_phase": "PHASE3",
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34891223/",
+        "https://clinicaltrials.gov/study/NCT02906202"
+      ],
+      "note": "The gene-modified autologous stem-cell study is a separate stratum; phase 3 is not labeled early phase."
+    },
+    {
+      "id": "negative_terminated_epoch",
+      "strata": [
+        "terminated",
+        "negative_control"
+      ],
+      "name": "verubecestat",
+      "aliases": [
+        "MK-8931"
+      ],
+      "condition": "Alzheimer Disease",
+      "terms": [
+        "Alzheimer"
+      ],
+      "query": "verubecestat Alzheimer",
+      "registry_ids": [
+        "NCT01739348"
+      ],
+      "publications": [
+        {
+          "pmid": "29719179",
+          "pmcid": "PMC6776074",
+          "doi": "10.1056/NEJMoa1706441",
+          "title": "Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease",
+          "publication_date": "2018-05-03"
+        }
+      ],
+      "expected_status": "TERMINATED",
+      "expected_phase": "PHASE2/PHASE3",
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/29719179/",
+        "https://clinicaltrials.gov/study/NCT01739348"
+      ],
+      "note": "Must remain discoverable despite termination and negative results. The trial publication, not this fixture, is the source for clinical interpretation."
+    },
+    {
+      "id": "olaparib_breast",
+      "strata": [
+        "legacy_demo",
+        "broad_pagination"
+      ],
+      "name": "olaparib",
+      "aliases": [
+        "AZD2281",
+        "Lynparza"
+      ],
+      "condition": "Breast Cancer",
+      "terms": [
+        "breast cancer",
+        "breast neoplasms"
+      ],
+      "query": "olaparib breast cancer",
+      "registry_ids": [
+        "NCT02032823"
+      ],
+      "publications": [
+        {
+          "pmid": "34081848",
+          "doi": "10.1056/NEJMoa2105215",
+          "title": "Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer",
+          "publication_date": "2021-06-03"
+        }
+      ],
+      "expected_phase": "PHASE3",
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34081848/",
+        "https://www.nejm.org/doi/10.1056/NEJMoa2105215"
+      ],
+      "note": "Useful for bounded-versus-paginated transport; number of retrieved papers is not evidence that all are relevant."
+    },
+    {
+      "id": "tdxd_breast",
+      "strata": [
+        "legacy_demo",
+        "multiple_reports_one_trial",
+        "broad_pagination"
+      ],
+      "name": "trastuzumab deruxtecan",
+      "aliases": [
+        "T-DXd",
+        "DS-8201"
+      ],
+      "condition": "Breast Cancer",
+      "terms": [
+        "breast cancer",
+        "breast neoplasms"
+      ],
+      "query": "trastuzumab deruxtecan breast cancer",
+      "registry_ids": [
+        "NCT03529110"
+      ],
+      "publications": [
+        {
+          "pmid": "35320644",
+          "title": "Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer"
+        },
+        {
+          "pmid": "38825627",
+          "title": "Trastuzumab deruxtecan versus trastuzumab emtansine in HER2-positive metastatic breast cancer: long-term survival analysis of the DESTINY-Breast03 trial"
+        }
+      ],
+      "expected_phase": "PHASE3",
+      "evidence_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/35320644/",
+        "https://pubmed.ncbi.nlm.nih.gov/38825627/",
+        "https://clinicaltrials.gov/study/NCT03529110"
+      ],
+      "note": "Two publication records must survive deduplication even though they link to the same trial."
+    }
+  ],
+  "papers": [
+    {
+      "id": "prisma_s",
+      "url": "https://doi.org/10.1186/s13643-020-01542-z",
+      "claim": "16 reporting items for transparent, reproducible search reporting"
+    },
+    {
+      "id": "press",
+      "url": "https://doi.org/10.1016/j.jclinepi.2016.01.021",
+      "claim": "Peer review of concepts, operators, subject headings, text words, syntax, limits"
+    },
+    {
+      "id": "cochrane_search",
+      "url": "https://training.cochrane.org/handbook/current/chapter-04",
+      "claim": "Sensitivity-oriented complementary source searching, free text plus subject headings"
+    },
+    {
+      "id": "tarcis",
+      "url": "https://doi.org/10.1136/bmj-2023-078384",
+      "claim": "Supplementary backward/forward citation searching with explicit seeds and deduplication"
+    },
+    {
+      "id": "rrf",
+      "url": "https://doi.org/10.1145/1571941.1572114",
+      "claim": "Rank fusion score sum(1/(60+rank)); method, not pharmaceutical validation"
+    },
+    {
+      "id": "beir",
+      "url": "https://arxiv.org/abs/2104.08663",
+      "claim": "Cross-domain retrieval benchmark motivates comparing neural retrieval with lexical baselines"
+    },
+    {
+      "id": "bge_m3",
+      "url": "https://arxiv.org/abs/2402.03216",
+      "claim": "Research candidate for local multilingual dense/sparse/multivector retrieval, not validated here"
+    },
+    {
+      "id": "mcontriever",
+      "url": "https://arxiv.org/abs/2112.09118",
+      "claim": "Research candidate for multilingual dense retrieval, not validated here"
+    }
+  ],
+  "supplementary_controls": [
+    {
+      "id": "preprint_bnt162b1",
+      "strata": [
+        "preprint",
+        "early_phase"
+      ],
+      "query": "BNT162b1 AND SRC:PPR",
+      "publications": [
+        {
+          "doi": "10.1101/2020.06.30.20142570",
+          "title": "Phase 1/2 Study to Describe the Safety and Immunogenicity of a COVID-19 RNA Vaccine Candidate (BNT162b1) in Adults 18 to 55 Years of Age: Interim Report",
+          "publication_date": "2020-07-01"
+        }
+      ],
+      "expected_kind": "preprint",
+      "evidence_urls": [
+        "https://www.medrxiv.org/content/10.1101/2020.06.30.20142570v1"
+      ],
+      "note": "A separate preprint-type control, not added retrospectively to the eight-case baseline denominator."
+    }
+  ]
+}

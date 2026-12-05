@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Экспертиза · Pharma Radar</title>
+  <link rel="stylesheet" href="/static/science.css">
+  <script defer src="/static/reviewer.js"></script>
+</head>
+<body class="review-body">
+  <main class="sc-app review-shell" id="review-main">
+    <div class="sc-top">
+      <div><h1>Внешняя экспертиза</h1><p>Назначенные вопросы, основание решения и ответ рецензента.</p></div>
+      <button type="button" id="end-session" hidden>Завершить сеанс</button>
+    </div>
+    <div id="review-message" role="status" aria-live="polite"></div>
+    <section class="sc-panel" id="review-login">
+      <h2>Доступ рецензента</h2>
+      <form id="review-auth" autocomplete="off">
+        <label>Ключ рецензента<input name="credential" type="password" required autocomplete="off" spellcheck="false"></label>
+        <div class="sc-actions"><button class="sc-primary" type="submit">Открыть назначения</button></div>
+      </form>
+    </section>
+    <div id="review-work" aria-busy="false"></div>
+    <section class="sc-panel" id="review-screen" aria-label="Слепая разметка выборки" hidden></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,973 @@
+{
+  "synthetic": true,
+  "description": "Только контроль интеграции. Финансы происходят из commercial_examples.synthetic_case; цена B и переходящая когорта A изменены явно. Нет реальных препаратов, данных закупок, бюджетов компании или согласованных мощностей. Запрошенные бюджеты не вычисляются из upfront.",
+  "entries": [
+    {
+      "id": "A",
+      "case": {
+        "schema": "commercial-case/1",
+        "synthetic": true,
+        "scope": {
+          "candidate_id": "synthetic_portfolio_A",
+          "name": "Synthetic portfolio A",
+          "indication": "Синтетическая точно заданная когорта",
+          "cohort_id": "synthetic_common_ru_cohort",
+          "territory": "RU",
+          "as_of": "2026-12-04"
+        },
+        "modality": "molecule",
+        "sku": {
+          "id": "synthetic_sku",
+          "form": "synthetic tablet",
+          "strength": "synthetic dose",
+          "pack": "synthetic pack",
+          "unit_type": "pack_equivalent"
+        },
+        "population_definition": {
+          "status": "assumption",
+          "text": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании"
+        },
+        "model": {
+          "start_month": "2027-01",
+          "horizon_months": 60,
+          "route": "license_import",
+          "decision_metric": "npv",
+          "population_basis": "incident_eligible_patients",
+          "treatment_mode": "monthly_units",
+          "persistence_basis": "treatment_continuation",
+          "currency": "RUB",
+          "price_basis": "constant",
+          "tax_basis": "pre_tax",
+          "funding_mode": "budget_capped",
+          "include_backlog": false,
+          "sales_basis": "consumption_equals_sales_scenario",
+          "seasonality": [
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333
+          ]
+        },
+        "inputs": {
+          "eligible_new_per_year": {
+            "value": 1000,
+            "unit": "patients/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_patient_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "eligible_backlog": {
+            "value": 0,
+            "unit": "patients",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "backlog_monthly_hazard": {
+            "value": 0,
+            "unit": "fraction/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "unmet_need_fraction": {
+            "value": 0.5,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "units_per_patient_month": {
+            "value": 1,
+            "unit": "units/patient_month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "dose_units_per_day": {
+            "value": 4,
+            "unit": "dose_units/day",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "dose_units_per_pack": {
+            "value": 56,
+            "unit": "dose_units/pack",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "units_per_episode": {
+            "value": 1,
+            "unit": "units/episode",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "net_price_rub": {
+            "value": 40000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Явный синтетический сценарий цены для проверки портфеля; не рыночные данные",
+            "owner": "scenario_author",
+            "source_ids": []
+          },
+          "payer_price_rub": {
+            "value": 45000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "variable_cost_rub": {
+            "value": 10000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_net_price_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_variable_cost_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fixed_cost_monthly_rub": {
+            "value": 500000,
+            "unit": "RUB/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "development_cost_monthly_rub": {
+            "value": 300000,
+            "unit": "RUB/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "upfront_rub": {
+            "value": 30000000,
+            "unit": "RUB",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "royalty_fraction": {
+            "value": 0,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "corporate_tax_rate": {
+            "value": 0,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_discount_rate": {
+            "value": 0.12,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "receivable_delay_months": {
+            "value": 0,
+            "unit": "months",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "start_capacity_monthly": {
+            "value": 1000,
+            "unit": "patients/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "unit_capacity_monthly": {
+            "value": 1000,
+            "unit": "units/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "launch_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "patent_entry_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "regulatory_ready_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "production_ready_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fixed_cost_start_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          }
+        },
+        "persistence": {
+          "value": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unit": "fraction",
+          "status": "assumption",
+          "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+          "owner": "synthetic_fixture",
+          "source_ids": []
+        },
+        "opening_cohorts": [
+          {
+            "channel_id": "synthetic_payer",
+            "age_months": 0,
+            "patients": {
+              "value": 50,
+              "unit": "patients",
+              "status": "assumption",
+              "reason": "Синтетическая переходящая когорта для проверки дефицита мощности",
+              "owner": "scenario_author",
+              "source_ids": []
+            }
+          }
+        ],
+        "channels": [
+          {
+            "id": "synthetic_payer",
+            "label": "Условный плательщик",
+            "partition_definition": "Одна непересекающаяся синтетическая когорта",
+            "inputs": {
+              "population_fraction": {
+                "value": 1,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "access_fraction": {
+                "value": 0.6,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "funding_fraction": {
+                "value": 1,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "share_initial": {
+                "value": 0.2,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "share_peak": {
+                "value": 0.2,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "ramp_months": {
+                "value": 1,
+                "unit": "months",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "reimbursement_ready_month": {
+                "value": 1,
+                "unit": "month_index",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "payer_price_rub": {
+                "value": 45000,
+                "unit": "RUB/unit",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "monthly_budget_rub": {
+                "value": 10000000,
+                "unit": "RUB/month",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              }
+            }
+          }
+        ],
+        "gates": {
+          "clinical_benefit_risk": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "license_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fto_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "manufacturing_rights_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "regulatory_path_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "site_qualified": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "technology_transfer": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "partner_available": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "contract_secured": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          }
+        },
+        "sources": [],
+        "investment": [],
+        "competition_events": [],
+        "alternatives": [],
+        "competitors": [],
+        "information_requests": [
+          {
+            "topic": "price_and_access",
+            "acquisition_cost_rub": null,
+            "expected_information_value_rub": null,
+            "reason": "Реальная стоимость исследования не известна."
+          }
+        ]
+      },
+      "budget_cost_rub": 30000000,
+      "resources": {
+        "manufacturing_project_slots": 1
+      },
+      "requires": [],
+      "patient_group_ids": [
+        "synthetic_same_ru_patients"
+      ]
+    },
+    {
+      "id": "B",
+      "case": {
+        "schema": "commercial-case/1",
+        "synthetic": true,
+        "scope": {
+          "candidate_id": "synthetic_portfolio_B",
+          "name": "Synthetic portfolio B",
+          "indication": "Синтетическая точно заданная когорта",
+          "cohort_id": "synthetic_common_ru_cohort",
+          "territory": "RU",
+          "as_of": "2026-12-04"
+        },
+        "modality": "molecule",
+        "sku": {
+          "id": "synthetic_sku",
+          "form": "synthetic tablet",
+          "strength": "synthetic dose",
+          "pack": "synthetic pack",
+          "unit_type": "pack_equivalent"
+        },
+        "population_definition": {
+          "status": "assumption",
+          "text": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании"
+        },
+        "model": {
+          "start_month": "2027-01",
+          "horizon_months": 60,
+          "route": "license_import",
+          "decision_metric": "npv",
+          "population_basis": "incident_eligible_patients",
+          "treatment_mode": "monthly_units",
+          "persistence_basis": "treatment_continuation",
+          "currency": "RUB",
+          "price_basis": "constant",
+          "tax_basis": "pre_tax",
+          "funding_mode": "budget_capped",
+          "include_backlog": false,
+          "sales_basis": "consumption_equals_sales_scenario",
+          "seasonality": [
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333
+          ]
+        },
+        "inputs": {
+          "eligible_new_per_year": {
+            "value": 1000,
+            "unit": "patients/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_patient_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "eligible_backlog": {
+            "value": 0,
+            "unit": "patients",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "backlog_monthly_hazard": {
+            "value": 0,
+            "unit": "fraction/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "unmet_need_fraction": {
+            "value": 0.5,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "units_per_patient_month": {
+            "value": 1,
+            "unit": "units/patient_month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "dose_units_per_day": {
+            "value": 4,
+            "unit": "dose_units/day",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "dose_units_per_pack": {
+            "value": 56,
+            "unit": "dose_units/pack",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "units_per_episode": {
+            "value": 1,
+            "unit": "units/episode",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "net_price_rub": {
+            "value": 38000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Явный синтетический сценарий цены для проверки портфеля; не рыночные данные",
+            "owner": "scenario_author",
+            "source_ids": []
+          },
+          "payer_price_rub": {
+            "value": 45000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "variable_cost_rub": {
+            "value": 10000,
+            "unit": "RUB/unit",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_net_price_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_variable_cost_growth": {
+            "value": 0,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fixed_cost_monthly_rub": {
+            "value": 500000,
+            "unit": "RUB/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "development_cost_monthly_rub": {
+            "value": 300000,
+            "unit": "RUB/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "upfront_rub": {
+            "value": 30000000,
+            "unit": "RUB",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "royalty_fraction": {
+            "value": 0,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "corporate_tax_rate": {
+            "value": 0,
+            "unit": "fraction",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "annual_discount_rate": {
+            "value": 0.12,
+            "unit": "fraction/year",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "receivable_delay_months": {
+            "value": 0,
+            "unit": "months",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "start_capacity_monthly": {
+            "value": 1000,
+            "unit": "patients/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "unit_capacity_monthly": {
+            "value": 1000,
+            "unit": "units/month",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "launch_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "patent_entry_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "regulatory_ready_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "production_ready_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fixed_cost_start_month": {
+            "value": 1,
+            "unit": "month_index",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          }
+        },
+        "persistence": {
+          "value": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unit": "fraction",
+          "status": "assumption",
+          "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+          "owner": "synthetic_fixture",
+          "source_ids": []
+        },
+        "opening_cohorts": [],
+        "channels": [
+          {
+            "id": "synthetic_payer",
+            "label": "Условный плательщик",
+            "partition_definition": "Одна непересекающаяся синтетическая когорта",
+            "inputs": {
+              "population_fraction": {
+                "value": 1,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "access_fraction": {
+                "value": 0.6,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "funding_fraction": {
+                "value": 1,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "share_initial": {
+                "value": 0.2,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "share_peak": {
+                "value": 0.2,
+                "unit": "fraction",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "ramp_months": {
+                "value": 1,
+                "unit": "months",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "reimbursement_ready_month": {
+                "value": 1,
+                "unit": "month_index",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "payer_price_rub": {
+                "value": 45000,
+                "unit": "RUB/unit",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              },
+              "monthly_budget_rub": {
+                "value": 10000000,
+                "unit": "RUB/month",
+                "status": "assumption",
+                "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+                "owner": "synthetic_fixture",
+                "source_ids": []
+              }
+            }
+          }
+        ],
+        "gates": {
+          "clinical_benefit_risk": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "license_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "fto_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "manufacturing_rights_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "regulatory_path_ru": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "site_qualified": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "technology_transfer": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "partner_available": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          },
+          "contract_secured": {
+            "value": true,
+            "unit": "boolean",
+            "status": "assumption",
+            "reason": "Синтетический контроль арифметики и реакции решения; не данные препарата или компании",
+            "owner": "synthetic_fixture",
+            "source_ids": []
+          }
+        },
+        "sources": [],
+        "investment": [],
+        "competition_events": [],
+        "alternatives": [],
+        "competitors": [],
+        "information_requests": [
+          {
+            "topic": "price_and_access",
+            "acquisition_cost_rub": null,
+            "expected_information_value_rub": null,
+            "reason": "Реальная стоимость исследования не известна."
+          }
+        ]
+      },
+      "budget_cost_rub": 25000000,
+      "resources": {
+        "manufacturing_project_slots": 1
+      },
+      "requires": [],
+      "patient_group_ids": [
+        "synthetic_same_ru_patients"
+      ]
+    }
+  ],
+  "budget": 35000000,
+  "capacities": {
+    "manufacturing_project_slots": 1
+  },
+  "objective": "npv",
+  "allow_conditional": true
+}

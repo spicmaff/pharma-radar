@@ -1,0 +1,61 @@
+{
+  "question": "Investigate adjuvant olaparib in OlympiA (NCT02032823), restricted to the trial's germline BRCA1/2-mutated high-risk HER2-negative early breast cancer population. Retrieve and inspect the exact registered primary endpoint and group definitions, independently locate the primary publication and follow-up reports, investigate safety including actual denominators, and compute descriptive serious adverse-event risk difference and risk ratio from registered event groups. Check whether registered mortality counts may be treated as an overall-survival hazard ratio. Explain discordances, incomplete retrieval, evidence gaps and what cannot be inferred. Do not make a Russian commercial recommendation.",
+  "candidate": {
+    "name": "olaparib",
+    "kind": "molecule",
+    "identity_class": "product"
+  },
+  "scope": {
+    "as_of": "2026-12-04",
+    "nct_ids": [
+      "NCT02032823"
+    ],
+    "population": "germline BRCA1/2 pathogenic variants, high-risk HER2-negative early breast cancer after local treatment and chemotherapy",
+    "intervention": "adjuvant olaparib",
+    "comparator": "placebo",
+    "outcomes": [
+      "invasive disease-free survival",
+      "overall survival",
+      "serious adverse events"
+    ],
+    "territory": "trial population; no Russian licensing inference"
+  },
+  "classification": "public",
+  "mode": "FAST",
+  "historical": false,
+  "required_domains": [
+    "protocol",
+    "clinical",
+    "literature",
+    "safety",
+    "safety_calculation",
+    "limitations"
+  ],
+  "initial_gaps": [
+    {
+      "domain": "protocol",
+      "question": "Identify exact trial design, population, groups and endpoint."
+    },
+    {
+      "domain": "clinical",
+      "question": "Verify primary endpoint, treatment effect and follow-up using exact registry and publication records."
+    },
+    {
+      "domain": "literature",
+      "question": "Find primary OlympiA publication and follow-up reports; record query and pagination limits."
+    },
+    {
+      "domain": "safety",
+      "question": "Inspect serious event groups, actual numerators, denominators and follow-up."
+    },
+    {
+      "domain": "safety_calculation",
+      "question": "Execute calculation.registry_safety on saved registered groups; compute serious adverse-event RD/RR and uncertainty."
+    },
+    {
+      "domain": "limitations",
+      "question": "Explain why crude registry death proportions are not an overall-survival hazard ratio; assess limits of abstract-based evidence."
+    }
+  ],
+  "budget": {}
+}

@@ -1,0 +1,39 @@
+{
+  "acceptance_ids": [
+    "AT-IMPL-M09"
+  ],
+  "depends_on": [
+    "T-ROUTE",
+    "T-CAP-AT13"
+  ],
+  "id": "T-IMPL-M09",
+  "implementation": [
+    {
+      "bytes": 8571,
+      "path": "run_benchmark.py",
+      "root": "repo",
+      "sha256": "9fce97b53988d908f1e494e5540e0bb05cdbe549d354b934b0c4beeba2660aa1"
+    },
+    {
+      "bytes": 56002,
+      "path": "decision_lab.py",
+      "root": "repo",
+      "sha256": "0f83da5107cc063037add4686030a5b2beb99185f4a1538c8f003cb2cf6dd0f6"
+    },
+    {
+      "bytes": 2653,
+      "path": "cycle_bench.py",
+      "root": "repo",
+      "sha256": "b2924a57aaf1c03ab5248b2d550d3e31f2e904139ea4e677fc5d9305a6fab242"
+    }
+  ],
+  "owner_role": "mechanism:M09",
+  "paths": [
+    "core/mechanisms/M09",
+    "validation/IMPL-M09"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Bounded lookahead · runtime mechanism",
+  "version": "sha256:fda1dd8f2c3f3286a948eb20569fd0dbd57381e91d4d361b6316f8bffea3d109"
+}

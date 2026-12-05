@@ -1,0 +1,64 @@
+.pec{--ec-lime:#dffc84;--ec-blue:#9ec4ff;--ec-ink:#f1f1ea;--ec-lilac:#d5b3fa;--ec-line:#41524f;--ec-dim:#a5b6b2;--ec-bg:#101515;--ec-mono:ui-monospace,Consolas,monospace;background:var(--ec-bg);color:var(--ec-ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;max-width:1440px;width:100%;margin:0 auto;overflow-wrap:anywhere;container-type:inline-size}
+.pec *{box-sizing:border-box;min-width:0}
+.pec [hidden]{display:none!important}
+.pec .ec-row,.pec .ec-actions,.pec .ec-line,.pec .ec-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;justify-content:space-between}
+.pec .ec-actions,.pec .ec-key{justify-content:flex-start;gap:6px}
+.pec .ec-axis,.pec .ec-note,.pec .ec-label,.pec .ec-flag,.pec .ec-key{font:12px/1.55 var(--ec-mono);color:var(--ec-dim)}
+.pec .ec-label,.pec .ec-flag{font-weight:600;color:var(--ec-blue);text-transform:uppercase;letter-spacing:.06em}
+.pec .ec-flag{color:var(--ec-lime)}
+.pec .ec-head,.pec .ec-more,.pec .ec-source{border-top:1px solid var(--ec-line);padding-top:14px;margin-top:20px}
+.pec h2,.pec h3,.pec p{color:inherit;font-family:inherit;margin:0;letter-spacing:normal}
+.pec h2{font-size:clamp(28px,4.4vw,56px);line-height:1.06;letter-spacing:-.045em;margin:8px 0 18px}
+.pec h3{font-size:clamp(19px,2.3vw,28px);line-height:1.2;letter-spacing:-.025em;margin:8px 0 13px}
+.pec p{font-size:14px;line-height:1.5;color:var(--ec-dim);max-width:850px;margin:7px 0}
+.pec button,.pec select{width:auto;max-width:100%;padding:8px 12px;background:transparent;color:var(--ec-ink);border:1px solid var(--ec-line);border-radius:4px;cursor:pointer;font:14px/1.35 "Segoe UI",Arial,sans-serif;min-height:38px;text-transform:none;letter-spacing:normal;white-space:normal}
+.pec select{background-color:var(--ec-bg)}
+.pec button[aria-pressed=true]{background:var(--ec-lime);color:#121714;border-color:var(--ec-lime);font-weight:650}
+.pec button:hover,.pec select:hover{border-color:var(--ec-lime)}
+.pec :focus-visible{outline:2px solid var(--ec-blue);outline-offset:3px}
+.pec .ec-kpis{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;gap:18px;margin:24px 0 28px}
+.pec .ec-kpi{position:relative;padding-right:12px}
+.pec .ec-kpi:not(:last-child):after{position:absolute;right:1%;top:22%;content:'→';font-size:clamp(14px,2vw,25px);color:#728783}
+.pec .ec-kpi b{font-size:clamp(25px,4.2vw,53px);line-height:1.12;font-weight:660;letter-spacing:-.044em;display:block}
+.pec .ec-kpi:last-child{padding-right:0;color:var(--ec-lime)}
+.pec .ec-kpi small{display:block;margin-top:5px;color:var(--ec-dim);font-size:14px}
+.pec .ec-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:clamp(24px,4vw,55px);align-items:start}
+.pec .ec-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.pec .ec-chart{max-width:100%;width:100%;display:block;height:auto;overflow:visible;touch-action:pan-y;margin:12px 0 5px}
+.pec .ec-chart text{font:13px var(--ec-mono);fill:var(--ec-dim)}
+.pec .ec-chart .ec-strong{fill:var(--ec-ink);font-weight:600}
+.pec .ec-key{gap:12px;margin-top:6px}
+.pec .ec-key span{display:inline-flex;align-items:center;gap:5px}
+.pec .ec-key i{width:10px;height:10px;display:inline-block}
+.pec .ec-key span:nth-child(1) i{background:var(--ec-blue)}
+.pec .ec-key span:nth-child(2) i{background:var(--ec-lime)}
+.pec .ec-key span:nth-child(3) i{background:var(--ec-lilac)}
+.pec .ec-focus{border-block:1px solid var(--ec-line);padding:8px 0;margin:15px 0}
+.pec .ec-focus output{color:var(--ec-ink)}
+.pec .ec-carry{display:flex;overflow:hidden;background:#2c3535;height:11px;margin:10px 0;gap:0}
+.pec .ec-carry i{height:100%;display:block;background:var(--ec-lime)}
+.pec .ec-carry i+i{background:var(--ec-lilac)}
+.pec .ec-lime{color:var(--ec-lime)}
+.pec .ec-lilac{color:var(--ec-lilac)}
+.pec .ec-input{display:block;font-size:14px;margin:10px 0 3px}
+.pec .ec-input output,.pec .ec-month{color:var(--ec-lime);font:14px/1.4 var(--ec-mono)}
+.pec .ec-input input[type=range]{display:block;accent-color:var(--ec-lime);height:23px;width:100%;margin:1px 0;padding:0;cursor:pointer;border:0;background:transparent}
+.pec .ec-advanced .ec-input input[type=range]{accent-color:var(--ec-lilac)}
+.pec .ec-advanced .ec-input output{color:var(--ec-lilac)}
+.pec .ec-decision{background:#e6ebde;color:#18211f;padding:16px 20px;box-shadow:4px 4px #80928b,8px 8px #40504a;margin:14px 8px 20px 0}
+.pec .ec-decision strong{font-size:22px;line-height:1.15;display:block;letter-spacing:-.025em}
+.pec .ec-decision p{color:#364643;margin-bottom:0}
+.pec .ec-stress{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(70px,1fr) minmax(68px,auto);gap:8px;align-items:center;border-bottom:1px solid var(--ec-line);font-size:13px;padding:8px 0}
+.pec .ec-stress span:last-child{text-align:right;font:13px var(--ec-mono);color:var(--ec-ink)}
+.pec .ec-stress svg{width:100%;height:18px;display:block}
+.pec details{padding:0;border:0;margin:8px 0;background:transparent}
+.pec summary{cursor:pointer;font-size:14px;color:var(--ec-blue);padding:8px 0}
+.pec .ec-scroll{overflow-x:auto;max-width:100%}
+.pec table{width:100%;font-size:13px;border-collapse:collapse;background:transparent}
+.pec th,.pec td{padding:6px 4px;border-bottom:1px solid var(--ec-line);text-align:right;vertical-align:middle;color:inherit;overflow-wrap:normal}
+.pec th:first-child,.pec td:first-child{text-align:left}
+.pec .ec-source{padding-bottom:12px}
+@container(max-width:820px){.pec .ec-grid,.pec .ec-pair{grid-template-columns:1fr;gap:20px}.pec .ec-control-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}.pec .ec-kpi b{font-size:clamp(22px,5cqw,37px)}.pec .ec-kpi:not(:last-child):after{display:none}.pec .ec-kpi{padding-right:0}}
+@container(max-width:540px){.pec .ec-kpis{grid-template-columns:1fr 1.35fr;gap:16px 8px;margin:18px 0}.pec .ec-kpi b{font-size:clamp(23px,6.6cqw,34px)}.pec .ec-kpi small{font-size:13px}.pec .ec-control-list{grid-template-columns:1fr}.pec .ec-actions button{font-size:13px;padding:8px}.pec .ec-actions{gap:5px}.pec .ec-chart text{font-size:16px}.pec .ec-key{font-size:11px;gap:8px}.pec .ec-stress{font-size:12px}.pec .ec-focus{gap:6px}.pec .ec-row .ec-note{font-size:11px}.pec .ec-kpi:first-child,.pec .ec-kpi:nth-child(2){border-bottom:1px solid var(--ec-line);padding-bottom:10px}}
+@media(max-width:640px){.pec .ec-grid,.pec .ec-pair{grid-template-columns:1fr}.pec .ec-kpis{grid-template-columns:1fr 1.35fr}}
+@media print{.pec{print-color-adjust:exact}.pec button,.pec input{display:none}}

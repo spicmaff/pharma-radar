@@ -1,0 +1,1586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pharma-radar:agent-research:1",
+  "title": "PHARMA RADAR specialist research contracts, version 1",
+  "description": "Machine integration contract for actual agent_research.py outputs. Schema validity does not establish evidence authenticity, successful tool execution or scientific completion; the runtime independently replays those predicates. All references are local.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/domain_audit"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/ledger"
+    },
+    {
+      "$ref": "#/$defs/result"
+    }
+  ],
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "scope_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "asset",
+        "as_of",
+        "scope_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "agent-tool-request/1"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "agent_id": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "tool_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "basis": {
+          "type": "object",
+          "description": "The selected backend validates its provenance/assumption contract."
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "schema",
+        "task_id",
+        "agent_id",
+        "tool_id",
+        "binding",
+        "inputs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tool_id": {
+                "pattern": "^dossier\\.[a-z_]+_audit$"
+              }
+            },
+            "required": [
+              "tool_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "inputs": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "basis"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "audit_check": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "passed",
+        "reason",
+        "input_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "domain_audit": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "agent-domain-audit/1"
+        },
+        "agent_id": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/audit_check"
+          }
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "blocked"
+          ]
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calculation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "independent_expert_validation": {
+          "const": false
+        },
+        "execution_type": {
+          "const": "contract_audit"
+        },
+        "source_authenticity": {
+          "const": "existing_admission_contract_not_live_document_reverification"
+        },
+        "scientific_interpretation": {
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "agent_id",
+        "binding",
+        "obligation_id",
+        "question",
+        "checks",
+        "status",
+        "missing",
+        "evidence_refs",
+        "calculation_refs",
+        "independent_expert_validation",
+        "execution_type",
+        "source_authenticity",
+        "scientific_interpretation",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "agent_id": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "scientific_question",
+            "acquisition",
+            "calculation"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          }
+        },
+        "dependency_policy": {
+          "enum": [
+            "inspect_partial_context_but_never_assume_dependency_closed",
+            "may_acquire_inputs_for_open_parent",
+            "may_compute_scoped_inputs_before_scientific_review"
+          ]
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "blocked",
+            "completed",
+            "completed_conditional"
+          ]
+        },
+        "completion_criteria": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "source_task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_task": {
+          "type": "object"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calculation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "agent_id",
+        "domain",
+        "obligation_id",
+        "question",
+        "mandatory",
+        "kind",
+        "dependencies",
+        "dependency_policy",
+        "allowed_tools",
+        "binding",
+        "status",
+        "completion_criteria"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "agent-research-plan/1"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "binding",
+        "tasks",
+        "plan_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "call": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "origin": {
+          "enum": [
+            "specialist_contract_audit",
+            "unified_decision_current_execution",
+            "lab_current_execution",
+            "native_pipeline_observer",
+            "agent_dispatch"
+          ]
+        },
+        "execution_type": {
+          "enum": [
+            "contract_audit",
+            "numerical_or_source_tool",
+            "native_adapter_boundary"
+          ]
+        },
+        "status": {
+          "enum": [
+            "invoked",
+            "blocked",
+            "inapplicable",
+            "cached",
+            "retained"
+          ]
+        },
+        "invoked": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsed_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_granted": {
+          "type": "boolean"
+        },
+        "request": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Diagnostic original JSON, including rejected fields. Not an admitted request. Null when no JSON request digest could be recorded."
+        },
+        "attempt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_revision_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_summary_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observer_event_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "callable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_event_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "const": "internal_adapter_not_model_invocable"
+        }
+      },
+      "required": [
+        "id",
+        "session_id",
+        "task_id",
+        "agent_id",
+        "tool_id",
+        "binding",
+        "origin",
+        "execution_type",
+        "status",
+        "invoked",
+        "outcome",
+        "reason",
+        "input_sha256",
+        "result_sha256",
+        "elapsed_ms",
+        "calculation_refs",
+        "result"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "agent_dispatch"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "permission_granted",
+              "request",
+              "attempt_sha256",
+              "evidence_revision_sha256",
+              "result_summary_sha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "native_pipeline_observer"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "observer_event_id",
+              "callable",
+              "parent_event_id",
+              "availability"
+            ]
+          }
+        }
+      ]
+    },
+    "available_tool": {
+      "type": "object",
+      "properties": {
+        "tool_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "allowed_agents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "clinical",
+              "biostatistics",
+              "molecular_pharmacology",
+              "literature",
+              "normalization",
+              "regulatory",
+              "patents",
+              "manufacturing",
+              "economics",
+              "forecasting",
+              "strategy",
+              "evidence_integrity"
+            ]
+          }
+        },
+        "registered_availability": {
+          "enum": [
+            "executable",
+            "catalog_only",
+            "planned",
+            "probe_only"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "input_readiness": {
+          "enum": [
+            "audit_context_ready",
+            "requires_bound_inputs_and_applicability"
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "backend": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool_id",
+        "owner",
+        "allowed_agents",
+        "registered_availability",
+        "available",
+        "input_readiness",
+        "contract_sha256",
+        "backend"
+      ],
+      "additionalProperties": false
+    },
+    "capability_snapshot": {
+      "type": "object",
+      "properties": {
+        "registry_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/available_tool"
+          }
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "model_roles_are_not_specialists": {
+          "const": true
+        }
+      },
+      "required": [
+        "registry_sha256",
+        "tools",
+        "binding",
+        "model_roles_are_not_specialists"
+      ],
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "registry_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "external_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "execution_mode": {
+          "const": "verified_domain_workflows"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "binding",
+        "registry_sha256",
+        "model_calls",
+        "external_requests",
+        "execution_mode"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "agent_id": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "previous_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "pending",
+                "blocked",
+                "completed",
+                "completed_conditional"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "blocked",
+            "completed",
+            "completed_conditional"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reopened": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "session_id",
+        "task_id",
+        "agent_id",
+        "previous_status",
+        "status",
+        "reason",
+        "evidence_sha256",
+        "reopened"
+      ],
+      "additionalProperties": false
+    },
+    "retired_task": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/task"
+        },
+        "retired_in": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "reason": {
+          "const": "question_no_longer_emitted_by_revalidated_plan_or_scope_changed"
+        },
+        "counted_as_completion": {
+          "const": false
+        }
+      },
+      "required": [
+        "task",
+        "retired_in",
+        "reason",
+        "counted_as_completion"
+      ],
+      "additionalProperties": false
+    },
+    "rejected_prior_ledger": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "const": "unverified_prior_ledger_preserved_not_used_for_completion"
+        },
+        "ledger": {
+          "type": "object",
+          "description": "Untrusted historical object retained for diagnosis, never accepted as a current ledger."
+        }
+      },
+      "required": [
+        "reason",
+        "ledger"
+      ],
+      "additionalProperties": false
+    },
+    "queued_task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^next:[a-f0-9]{24}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "agent_id": {
+          "type": "string",
+          "enum": [
+            "clinical",
+            "biostatistics",
+            "molecular_pharmacology",
+            "literature",
+            "normalization",
+            "regulatory",
+            "patents",
+            "manufacturing",
+            "economics",
+            "forecasting",
+            "strategy",
+            "evidence_integrity"
+          ]
+        },
+        "action": {
+          "enum": [
+            "acquire_or_review_evidence",
+            "obtain_inputs_then_calculate"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "status": {
+          "const": "queued"
+        },
+        "automatic_external_action": {
+          "const": false
+        },
+        "attempts_budget": {
+          "const": 3
+        },
+        "dependency_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "task_id",
+        "agent_id",
+        "action",
+        "question",
+        "reason",
+        "allowed_tools",
+        "binding",
+        "status",
+        "automatic_external_action",
+        "attempts_budget",
+        "dependency_ids"
+      ],
+      "additionalProperties": false
+    },
+    "replanning": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "queue": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queued_task"
+          }
+        },
+        "reason": {
+          "const": "verified_current_inputs_and_unclosed_obligations"
+        },
+        "auto_discovery": {
+          "const": true
+        },
+        "source_acquisition_executed": {
+          "const": false
+        }
+      },
+      "required": [
+        "revision",
+        "queue",
+        "reason",
+        "auto_discovery",
+        "source_acquisition_executed"
+      ],
+      "additionalProperties": false
+    },
+    "completion": {
+      "type": "object",
+      "properties": {
+        "scientifically_complete": {
+          "type": "boolean"
+        },
+        "execution_audit_completed": {
+          "const": true
+        },
+        "required_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          }
+        },
+        "status": {
+          "enum": [
+            "scientific_questions_open",
+            "documented_obligations_closed_review_required"
+          ]
+        },
+        "clinical_or_investment_approval": {
+          "const": false
+        },
+        "human_acceptance_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "scientifically_complete",
+        "execution_audit_completed",
+        "required_count",
+        "open_required",
+        "open_task_ids",
+        "status",
+        "clinical_or_investment_approval",
+        "human_acceptance_required"
+      ],
+      "additionalProperties": false
+    },
+    "influence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string",
+              "enum": [
+                "clinical",
+                "biostatistics",
+                "molecular_pharmacology",
+                "literature",
+                "normalization",
+                "regulatory",
+                "patents",
+                "manufacturing",
+                "economics",
+                "forecasting",
+                "strategy",
+                "evidence_integrity"
+              ]
+            },
+            "task_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$"
+            },
+            "audit_result_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "decision_path": {
+              "const": "unified_decision.agent_completion"
+            },
+            "effect": {
+              "enum": [
+                "blocks_scientific_completion",
+                "closes_documentary_or_calculation_obligation"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "calculation_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "changes_unvalidated_strategy_scores": {
+              "const": false
+            }
+          },
+          "required": [
+            "agent_id",
+            "task_id",
+            "audit_result_sha256",
+            "decision_path",
+            "effect",
+            "evidence_refs",
+            "calculation_refs",
+            "changes_unvalidated_strategy_scores"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "decision_path": {
+              "enum": [
+                "unified_decision.clinical",
+                "unified_decision.economics",
+                "unified_decision.recommendation"
+              ]
+            },
+            "result_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "effect": {
+              "const": "recorded_dependency_of_existing_decision_projection"
+            },
+            "causal_improvement_demonstrated": {
+              "const": false
+            }
+          },
+          "required": [
+            "decision_path",
+            "result_refs",
+            "effect",
+            "causal_improvement_demonstrated"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligation_coverage": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_tool_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audit_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_results": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_selection": {
+          "type": "object",
+          "properties": {
+            "attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "permitted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "definition": {
+              "const": "Specialist authorization only; scientific applicability is a separate input/result gate"
+            }
+          },
+          "required": [
+            "attempts",
+            "permitted",
+            "rate",
+            "definition"
+          ],
+          "additionalProperties": false
+        },
+        "context_binding": {
+          "type": "object",
+          "properties": {
+            "attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "matching": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "attempts",
+            "matching",
+            "rate"
+          ],
+          "additionalProperties": false
+        },
+        "calculation_accuracy": {
+          "type": "null"
+        },
+        "model_unsupported_conclusion_rate": {
+          "type": "null"
+        },
+        "model_quality_measured": {
+          "const": false
+        },
+        "metric_limits": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "required",
+        "closed",
+        "open",
+        "obligation_coverage",
+        "actual_tool_invocations",
+        "audit_invocations",
+        "cached_results",
+        "tool_selection",
+        "context_binding",
+        "calculation_accuracy",
+        "model_unsupported_conclusion_rate",
+        "model_quality_measured",
+        "metric_limits"
+      ],
+      "additionalProperties": false
+    },
+    "ledger": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "agent-research-ledger/1"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "capability_snapshot": {
+          "$ref": "#/$defs/capability_snapshot"
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/history"
+          }
+        },
+        "retired_tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/retired_task"
+          }
+        },
+        "rejected_prior_ledgers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rejected_prior_ledger"
+          }
+        },
+        "replanning": {
+          "$ref": "#/$defs/replanning"
+        },
+        "influence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/influence"
+          }
+        },
+        "completion": {
+          "$ref": "#/$defs/completion"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ledger_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "binding",
+        "capability_snapshot",
+        "sessions",
+        "tasks",
+        "calls",
+        "history",
+        "retired_tasks",
+        "rejected_prior_ledgers",
+        "replanning",
+        "influence",
+        "completion",
+        "metrics",
+        "limitations",
+        "ledger_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "agent-tool-result/1"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt": {
+          "$ref": "#/$defs/call"
+        },
+        "card": {
+          "type": "object",
+          "description": "Full dossier uses its existing versioned contracts. This envelope does not redefine legacy dossier fields."
+        },
+        "scientifically_complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "ok",
+        "agent_id",
+        "task_id",
+        "tool_id",
+        "binding",
+        "result",
+        "receipt",
+        "card",
+        "scientifically_complete"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

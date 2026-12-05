@@ -1,0 +1,45 @@
+{
+  "acceptance_ids": [
+    "AT-LINE"
+  ],
+  "depends_on": [
+    "T-EVID",
+    "T-LED"
+  ],
+  "id": "T-LINE",
+  "implementation": [
+    {
+      "bytes": 25511,
+      "path": "lineage_rebuild.py",
+      "root": "repo",
+      "sha256": "b48c27caeda2133ba0e1b173e26658e81e0918b1427c95c0520589addc541c5b"
+    },
+    {
+      "bytes": 41609,
+      "path": "evidence_chain.py",
+      "root": "repo",
+      "sha256": "0f1eee9c10d1905792741e1bf4443584df50cdf0cdcd4637dcb75c12b98b12f4"
+    },
+    {
+      "bytes": 9205,
+      "path": "store.py",
+      "root": "repo",
+      "sha256": "54f7347e28c9fcef15d8fbdf7c9515ae9ca67443b017b486f9bb70e5b92036d7"
+    },
+    {
+      "bytes": 12312,
+      "path": "test_lineage_rebuild.py",
+      "root": "repo",
+      "sha256": "6251e342f58055451b93eaa75eb9791b8b818ac4a284eb9594d1ac689a4db4f7"
+    }
+  ],
+  "owner_role": "knowledge",
+  "paths": [
+    "core/lineage",
+    "validation/LINE"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Пересчёт и альтернативные основания",
+  "version": "sha256:a6d72235a5d3faa1ecdd377c0ed1f1618b9dffa5f792a4cfe5997d21c1d70306"
+}

@@ -1,0 +1,40 @@
+{
+  "acceptance_ids": [
+    "AT-IMPL-M14"
+  ],
+  "depends_on": [
+    "T-PORT",
+    "T-CAP-AT08",
+    "T-CAP-AT13"
+  ],
+  "id": "T-IMPL-M14",
+  "implementation": [
+    {
+      "bytes": 17407,
+      "path": "linked_portfolio.py",
+      "root": "repo",
+      "sha256": "e688ca3d2058a60a4ca16aafdab8950c7195b1045a37bed6aca1bbe9039c4b95"
+    },
+    {
+      "bytes": 31569,
+      "path": "economics_ext.py",
+      "root": "repo",
+      "sha256": "dcd7b4a798887dfba988e98732ea7a460b0773f27bc06087d6bb1f0f18258a6c"
+    },
+    {
+      "bytes": 14154,
+      "path": "test_linked_portfolio.py",
+      "root": "repo",
+      "sha256": "a94f1b6b89638f7b646326d6a8fc9ca6cfbc91273c101ce771139f74d45f6601"
+    }
+  ],
+  "owner_role": "mechanism:M14",
+  "paths": [
+    "core/mechanisms/M14",
+    "validation/IMPL-M14"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Portfolio coupling · runtime mechanism",
+  "version": "sha256:11e6f7d32206447a8617655a2894d4a8b1c63e092d378bc6fe9579015c54da6e"
+}

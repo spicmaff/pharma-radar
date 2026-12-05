@@ -1,0 +1,17 @@
+[
+  {
+    "name": "pembrolizumab",
+    "kind": "molecule",
+    "aliases": [
+      "pembrolizumab",
+      "Keytruda",
+      "MK-3475"
+    ],
+    "scope": "active_moiety",
+    "available_by": "2015-01-01",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2014/125514Orig1s000MedR.pdf#page=2",
+    "locator": "BLA 125514, Clinical Review, page 2; 2014 approval package",
+    "authority": "FDA",
+    "jurisdiction": "US"
+  }
+]

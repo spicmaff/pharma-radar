@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pharma-radar:result-view:1",
+  "title": "PHARMA RADAR saved result view",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "view_type",
+    "dossier_id",
+    "candidate",
+    "scope",
+    "executive",
+    "execution",
+    "sections",
+    "results",
+    "source_inventory",
+    "missing",
+    "limitations",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "radar.result-view/1"
+    },
+    "view_type": {
+      "enum": [
+        "candidate",
+        "archived_demo"
+      ]
+    },
+    "candidate": {
+      "type": "object"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "executive": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "sections": {
+      "type": "object",
+      "required": [
+        "economy",
+        "models",
+        "results"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "economy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "source_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "sha256",
+          "locator",
+          "version",
+          "record_id",
+          "archive"
+        ],
+        "properties": {
+          "archive": {
+            "type": "object",
+            "required": [
+              "availability"
+            ],
+            "properties": {
+              "availability": {
+                "enum": [
+                  "not_resolved",
+                  "unavailable",
+                  "verified"
+                ]
+              },
+              "relative_url": {
+                "type": "string",
+                "pattern": "^sources/[0-9a-f]{64}\\.json$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "missing": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "required": [
+        "population",
+        "intervention",
+        "comparator",
+        "outcome",
+        "study_ids",
+        "group_ids",
+        "territory",
+        "time",
+        "basis"
+      ],
+      "properties": {
+        "study_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "group_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time": {
+          "type": "object",
+          "required": [
+            "as_of",
+            "period",
+            "origin",
+            "target",
+            "horizon"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "metric",
+        "value",
+        "unit",
+        "scope",
+        "provenance",
+        "method",
+        "uncertainty",
+        "validation",
+        "eligibility",
+        "origin",
+        "execution_evidence",
+        "missing",
+        "limitations",
+        "attributes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "derived",
+            "forecast",
+            "llm_assessment",
+            "observed",
+            "scenario"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "boolean",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "lower",
+                "upper",
+                "level",
+                "method",
+                "status"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "confidence_interval",
+                    "prediction_interval",
+                    "scenario_range",
+                    "credible_interval",
+                    "unknown"
+                  ]
+                },
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "number"
+                },
+                "level": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                }
+              },
+              "not": {
+                "required": [
+                  "upper_status"
+                ],
+                "properties": {
+                  "upper_status": {
+                    "enum": [
+                      "not_estimable",
+                      "not_reached"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "lower",
+                "upper",
+                "level",
+                "method",
+                "status",
+                "lower_status",
+                "upper_status"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "confidence_interval"
+                },
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "null"
+                },
+                "level": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "exclusiveMaximum": 1
+                },
+                "status": {
+                  "const": "source_reported"
+                },
+                "lower_status": {
+                  "const": "reported"
+                },
+                "upper_status": {
+                  "enum": [
+                    "not_estimable",
+                    "not_reached"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "eligibility": {
+          "type": "object",
+          "required": [
+            "decision_eligible",
+            "status",
+            "reason",
+            "source_value"
+          ],
+          "properties": {
+            "decision_eligible": {
+              "const": false
+            },
+            "status": {
+              "const": "context_only"
+            }
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "source_id",
+              "input_path",
+              "locator"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "input_path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Python validate_result_dossier additionally checks finite numbers, IDs, archive identity/byte hashes, scope dates, reference membership, budgets and safe URL semantics."
+}

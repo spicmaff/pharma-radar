@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prepared public company research profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "company",
+    "reviewed_on",
+    "refresh_after_days",
+    "sources",
+    "areas",
+    "products",
+    "unknowns"
+  ],
+  "properties": {
+    "schema": {
+      "const": "company-research-profile/1"
+    },
+    "id": {
+      "const": "izvarino"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "reviewed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "refresh_after_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 180
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "areas": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/area"
+      }
+    },
+    "products": {
+      "type": "array",
+      "maxItems": 48,
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "unknowns": {
+      "$ref": "#/$defs/texts"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "ids": {
+      "type": "array",
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 900
+    },
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "title",
+        "publisher",
+        "kind",
+        "published_on",
+        "checked_on",
+        "date_note",
+        "document_dates",
+        "snapshot_kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 800
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "enum": [
+            "official_company_catalog",
+            "official_company_statement",
+            "official_partner_statement",
+            "official_regulator_document",
+            "company_hosted_regulatory_document",
+            "company_hosted_product_label"
+          ]
+        },
+        "published_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "checked_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "date_note": {
+          "$ref": "#/$defs/text"
+        },
+        "document_dates": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          }
+        },
+        "snapshot_kind": {
+          "const": "web_text_inspected; original_bytes_not_bound_in_this_profile"
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "disease",
+            "product",
+            "mechanism",
+            "target",
+            "pharmacological_class",
+            "modality"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "priority",
+        "priority_basis",
+        "rationale",
+        "source_ids",
+        "product_ids",
+        "match_terms",
+        "research_questions",
+        "required_checks",
+        "source_types"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "marketed_portfolio",
+            "announced_rd",
+            "reported_operations",
+            "analyst_hypothesis"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "priority_basis": {
+          "const": "analyst_research_priority_not_company_commitment"
+        },
+        "rationale": {
+          "$ref": "#/$defs/text"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "product_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "match_terms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/term"
+          }
+        },
+        "research_questions": {
+          "$ref": "#/$defs/texts"
+        },
+        "required_checks": {
+          "$ref": "#/$defs/texts"
+        },
+        "source_types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "trial_registry",
+              "primary_publication",
+              "regulatory_label",
+              "patent_register",
+              "procurement",
+              "manufacturer_cmc",
+              "economic_statistics",
+              "company_statement",
+              "trial_protocol"
+            ]
+          }
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "trade_name",
+        "inn",
+        "source_ids",
+        "identity_basis",
+        "clinical_equivalence_established",
+        "dosage_form",
+        "regulatory_basis",
+        "current_status_verified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "trade_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "inn": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "source_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "identity_basis": {
+          "const": "manufacturer_declared_name_pair_not_clinical_equivalence"
+        },
+        "clinical_equivalence_established": {
+          "const": false
+        },
+        "dosage_form": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 320
+        },
+        "regulatory_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "current_status_verified": {
+          "const": false
+        }
+      }
+    }
+  }
+}

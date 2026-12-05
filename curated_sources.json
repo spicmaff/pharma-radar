@@ -1,0 +1,78 @@
+{
+  "capivasertib": [
+    {
+      "source_hash": "87072e909d4e8d7052032f3e27a01d0a7b248f4a0e6c8d12fc5a4b2947afd202",
+      "statement_hash": "c611e44b6b8b5c01cc9a6e446eb4a737668eec3eec17bfdbefc6607e6ceb580b",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/218197s000lbl.pdf",
+      "locator": "FDA, инструкция 2023, §14, таблица 7",
+      "label": "Первичная конечная точка"
+    },
+    {
+      "source_hash": "03d0de11543daeea52754795a8aa47c37bb990c14c3b31cb0d7cfa9897559c2f",
+      "statement_hash": "e66fee75ad786d79d4f1db468d315d79285a7227922181b8b51e0a737afe8107",
+      "url": "https://roszdravnadzor.gov.ru/i/upload/images/2025/3/6/1741246366.63884-1-450421.pdf",
+      "locator": "Росздравнадзор, стр. 2",
+      "label": "Россия"
+    },
+    {
+      "source_hash": "60c43285319936fdea7bcbe65f174358d5319312a8810f811cdcab482fa65d8e",
+      "statement_hash": "32dc60545526cb4b72f0e615dd0a0a394d00a942ef226ea0277ee2e84b5225e8",
+      "url": "https://www.ema.europa.eu/en/documents/overview/truqap-epar-medicine-overview_en.pdf",
+      "locator": "Truqap · EPAR medicine overview",
+      "label": "ЕС"
+    }
+  ],
+  "lecanemab": [
+    {
+      "source_hash": "d1908d5e122ba1289c70e2fbf9f4185b32d6a6447c92672101a59b4fd8f1e53b",
+      "statement_hash": "a3ef1823973fc845d04a898b625b12b00bd89b67e691920b5cf75401d322c81d",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761269Orig1s001lbl.pdf",
+      "locator": "FDA, инструкция 2023, §14, Study 2",
+      "label": "Первичная конечная точка"
+    },
+    {
+      "source_hash": "738fbf9305d207f5afe14a745af5af31d5708f09da116a5e4934ce1770e937c2",
+      "statement_hash": "3c3c5c44219aa414f66fa81c887a8ab84b37cfda0a6bad016d5c975a8216f856",
+      "url": "https://www.ema.europa.eu/en/documents/overview/leqembi-epar-medicine-overview_en.pdf",
+      "locator": "Leqembi · EPAR medicine overview",
+      "label": "ЕС"
+    },
+    {
+      "source_hash": "2b108f9184b122a72dea06a5eec6d2c93764f96b7c3d1ade12f4291a02c953f7",
+      "statement_hash": "d009ec90bfa25d9351533a91e067f0f9818cef450351cacceee83562b973e468",
+      "url": "https://www.pmda.go.jp/files/000267068.pdf",
+      "locator": "PMDA · Review Report, Leqembi; approved products index",
+      "label": "Япония"
+    },
+    {
+      "source_hash": "94e0b14488684a7dbcbbca2751938812911619f288bf4bc08cb93c3ae8129aaf",
+      "statement_hash": "a02e7b381b98bd7a87426a3c39adb787f5709d079e041663b9067dec9d604f83",
+      "url": "https://english.nmpa.gov.cn/2024-01/09/c_986529.htm",
+      "locator": "NMPA · Lecanemab Injection Approved for Marketing, 2024-01-09",
+      "label": "Китай"
+    }
+  ],
+  "donanemab": [
+    {
+      "source_hash": "54cd9855816af3052ed621d37ed476ce69474d3e811fc21a0202b9c2c1cb7fa2",
+      "statement_hash": "658de5af698718541beb1a5a4204923a65b17f1f21bedeb8381bc8ac03dad010",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761248s000lbl.pdf",
+      "locator": "FDA, инструкция 2024, §14, таблица 8",
+      "label": "Конечные точки"
+    },
+    {
+      "source_hash": "ca0fedc735f0f73c0dd001054345dc558090278298bc7e0eb486e178b89b5259",
+      "statement_hash": "ae38ba4a0d636de68277ebb1525e8e02fe5bc96a1c5ecc14eae127ba69596cf0",
+      "url": "https://www.ema.europa.eu/en/documents/overview/kisunla-epar-medicine-overview_en.pdf",
+      "locator": "Kisunla · EPAR medicine overview, заключительный раздел",
+      "label": "ЕС"
+    },
+    {
+      "source_hash": "f5e87627ad1136dc19eb26dd13f5f5474f660051e094cd6820a5cb6ec8593634",
+      "statement_hash": "0c4980dd927e2594f326c0678f0a7a5e7f82c174a7dcc53d328f027cbe834a05",
+      "url": "https://www.pmda.go.jp/files/000275604.pdf",
+      "locator": "PMDA · Review Report, Kisunla; approved products index",
+      "label": "Япония"
+    }
+  ]
+}

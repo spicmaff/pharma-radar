@@ -1,0 +1,46 @@
+{
+  "module": "unit_margin_v1",
+  "title": "Маржа одной упаковки",
+  "unit": "₽",
+  "inputs": [
+    [
+      "price",
+      "Цена, ₽",
+      40000
+    ],
+    [
+      "cost",
+      "Переменные затраты, ₽",
+      17500
+    ]
+  ],
+  "formula": [
+    "sub",
+    "price",
+    "cost"
+  ],
+  "requires": [],
+  "tests": [
+    {
+      "values": {
+        "price": 40000,
+        "cost": 17500
+      },
+      "expected": 22500
+    },
+    {
+      "values": {
+        "price": 20,
+        "cost": 25
+      },
+      "expected": -5
+    },
+    {
+      "values": {
+        "price": 0,
+        "cost": 0
+      },
+      "expected": 0
+    }
+  ]
+}

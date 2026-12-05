@@ -1,0 +1,261 @@
+{
+  "policy_version": "standards-policy/1.0.0",
+  "reviewed_at": "2026-12-04",
+  "scope": "Offline parsing policy and source-condition inventory. This is not a grant or verification of organization rights.",
+  "network_enabled": false,
+  "bundled_terminology_data": false,
+  "default_behavior": "Fail closed for missing provenance, unsupported provider and restricted imports without explicit scoped entitlement.",
+  "providers": {
+    "chembl": {
+      "requires_entitlement": false,
+      "data_license": "CC-BY-SA-3.0",
+      "license_url": "https://www.ebi.ac.uk/chembl/",
+      "documentation_url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/drug-and-compound-questions",
+      "formats": [
+        "molecule JSON",
+        "molecules response JSON"
+      ],
+      "constraints": [
+        "Attribution and ShareAlike obligations retained.",
+        "Molecule hierarchy is a relation between forms, never sameAs.",
+        "Unclassified synonyms are related candidates, not exact aliases."
+      ]
+    },
+    "pubchem": {
+      "requires_entitlement": false,
+      "data_license": "Contributor-specific; no blanket license for all annotations",
+      "license_url": "https://pubchem.ncbi.nlm.nih.gov/docs/downloads",
+      "documentation_url": "https://pubchem.ncbi.nlm.nih.gov/docs/data-organization",
+      "contributor_license_review": true,
+      "formats": [
+        "PropertyTable JSON",
+        "InformationList JSON",
+        "PC_Compounds JSON",
+        "explicit CID/SID JSON"
+      ],
+      "constraints": [
+        "CID and SID remain distinct.",
+        "Contributor synonyms require review.",
+        "PC_Substances dump is not implemented."
+      ]
+    },
+    "rxnorm": {
+      "requires_entitlement": false,
+      "data_license": "NLM RXNORM normalized names/codes public domain; full release has additional sources",
+      "license_url": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/termsofservice.html",
+      "documentation_url": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/appendix5.html",
+      "formats": [
+        "RXNCONSO.RRF",
+        "RXNCONSO row JSON",
+        "headered RXNCONSO TSV",
+        "RxNav getRxConceptProperties JSON"
+      ],
+      "constraints": [
+        "Only SAB=RXNORM and LAT=ENG projected.",
+        "Full distribution access requires UMLS account/license.",
+        "Proprietary SAB rows refused regardless of source verified status.",
+        "TTY granularity and SUPPRESS preserved; RXNREL and other arbitrary RxNav response shapes not implemented."
+      ],
+      "properties_api_documentation": "https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getRxConceptProperties.html"
+    },
+    "ncit": {
+      "requires_entitlement": false,
+      "data_license": "CC-BY-4.0",
+      "license_url": "https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm",
+      "documentation_url": "https://evs.nci.nih.gov/thesaurus-downloads",
+      "formats": [
+        "OBOGraph JSON"
+      ],
+      "constraints": [
+        "Explicit entity kind required; no guessing from labels.",
+        "Source OWL/FLAT conversion not implemented.",
+        "Native predicates retained without identity closure."
+      ]
+    },
+    "mesh": {
+      "requires_entitlement": false,
+      "data_license": "NLM MeSH terms; translations excluded from those terms",
+      "license_url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+      "documentation_url": "https://www.nlm.nih.gov/mesh/concept_structure.html",
+      "formats": [
+        "DescriptorRecord XML",
+        "SupplementalRecord XML",
+        "QualifierRecord XML"
+      ],
+      "constraints": [
+        "Explicit type for the selected subset required.",
+        "Concepts are separate entities; descriptor entry terms are not pooled.",
+        "Strict term synonymy only within Concept.",
+        "Non-English content requires separate mesh_translation attestation.",
+        "External SYSTEM DTD ignored without fetching; internal DTD/entity declarations refused.",
+        "Attribution and version notice required."
+      ]
+    },
+    "mondo": {
+      "requires_entitlement": false,
+      "data_license": "CC-BY-4.0",
+      "license_url": "https://mondo.monarchinitiative.org/pages/download/",
+      "documentation_url": "https://mondo.monarchinitiative.org/pages/faq/",
+      "formats": [
+        "OBOGraph JSON"
+      ],
+      "constraints": [
+        "Exact/broad/narrow/related synonyms retained distinctly.",
+        "Mappings are typed relationships and not automatic entity merges.",
+        "Deprecated classes are ineligible for automatic identity."
+      ]
+    },
+    "doid": {
+      "requires_entitlement": false,
+      "data_license": "CC0-1.0",
+      "license_url": "https://www.disease-ontology.org/resources/do-resources/",
+      "documentation_url": "https://disease-ontology.org/resources/citing-do/",
+      "formats": [
+        "OBOGraph JSON"
+      ],
+      "constraints": [
+        "Hierarchy and xrefs do not imply identity.",
+        "Native IDs and obsolete status retained."
+      ]
+    },
+    "hgnc": {
+      "requires_entitlement": false,
+      "data_license": "CC0-1.0",
+      "license_url": "https://hgnc.genenames.org/about/license/",
+      "documentation_url": "https://www.genenames.org/help/symbol-report/index.html",
+      "formats": [
+        "complete-set TSV",
+        "REST response.docs JSON",
+        "record JSON"
+      ],
+      "constraints": [
+        "Stable HGNC ID is the primary identifier.",
+        "Alias and previous symbols are related candidates.",
+        "Withdrawn entries remain preserved but ineligible.",
+        "Gene-to-UniProt is encodes, never a shared identity identifier."
+      ]
+    },
+    "uniprot": {
+      "requires_entitlement": false,
+      "data_license": "CC-BY-4.0 for copyrightable database content; other rights may apply",
+      "license_url": "https://rest.uniprot.org/help/license",
+      "documentation_url": "https://www.uniprot.org/help/accession_numbers",
+      "formats": [
+        "entry JSON",
+        "results JSON",
+        "selected columns TSV",
+        "explicit isoformAccession JSON"
+      ],
+      "constraints": [
+        "Taxon required.",
+        "Isoforms have separate identities.",
+        "Secondary accessions may be ambiguous after splits.",
+        "Gene names are not protein aliases."
+      ]
+    },
+    "ontology": {
+      "requires_entitlement": false,
+      "data_license": "Caller must supply specific source license",
+      "license_url": "https://mapping-commons.github.io/sssom/dev/",
+      "documentation_url": "https://github.com/geneontology/obographs",
+      "formats": [
+        "OBOGraph JSON with explicit kind"
+      ],
+      "constraints": [
+        "CLASS nodes only.",
+        "No automatic sameAs inference.",
+        "Non-projected logical axioms remain in raw_import."
+      ]
+    },
+    "atc": {
+      "requires_entitlement": true,
+      "data_license": "WHO Collaborating Centre copyright; commercial copying/distribution prohibited by public terms",
+      "license_url": "https://atcddd.fhi.no/copyright_disclaimer/",
+      "documentation_url": "https://www.who.int/toolkits/atc-ddd-toolkit/atc-classification",
+      "formats": [
+        "explicit entitled local JSON projections only"
+      ],
+      "constraints": [
+        "No bulk vocabulary supplied or fetched.",
+        "Entitlement scoped to source ID, version, local import and evidence.",
+        "ATC class membership is not molecular identity.",
+        "DDD is not a prescribed patient dose."
+      ]
+    },
+    "meddra": {
+      "requires_entitlement": true,
+      "data_license": "Subscription agreement; no third-party distribution; rights end with agreement",
+      "license_url": "https://www.meddra.org/node/2773",
+      "documentation_url": "https://www.meddra.org/how-to-use/basics/hierarchy",
+      "formats": [
+        "explicit entitled local JSON projections only"
+      ],
+      "constraints": [
+        "No terminology bundled.",
+        "No proprietary dump parser claimed.",
+        "Level and version must be supplied by caller.",
+        "Entitlement attestation is not a legal-rights check."
+      ]
+    },
+    "snomed": {
+      "requires_entitlement": true,
+      "data_license": "Territory/deployment-dependent affiliate license",
+      "license_url": "https://www.snomed.org/licensing",
+      "documentation_url": "https://www.snomed.org/licensing",
+      "formats": [
+        "explicit entitled local JSON projections only"
+      ],
+      "constraints": [
+        "No terminology bundled.",
+        "No RF2 parser claimed.",
+        "Non-member territory use requires applicable license."
+      ]
+    },
+    "ucum": {
+      "requires_entitlement": false,
+      "data_license": "UCUM License 1.1 June 2024",
+      "license_url": "https://ucum.org/license",
+      "documentation_url": "https://ucum.org/ucum",
+      "formats": [],
+      "constraints": [
+        "Units handled by the quantities module, not import_records.",
+        "Commercial interoperability is permitted subject to terms; do not modify the standard.",
+        "No claim of full UCUM implementation."
+      ]
+    },
+    "loinc": {
+      "requires_entitlement": false,
+      "data_license": "LOINC license; free commercial/noncommercial use with conditions",
+      "license_url": "https://loinc.org/license",
+      "documentation_url": "https://loinc.org/START",
+      "formats": [],
+      "constraints": [
+        "No LOINC table importer implemented in this release.",
+        "Native content and attribution/version conditions must be preserved.",
+        "RELMA Community Mappings are separately restricted."
+      ]
+    },
+    "iso_codes": {
+      "requires_entitlement": false,
+      "data_license": "ISO country/currency/language codes freely usable; standard texts separate",
+      "license_url": "https://www.iso.org/iso-4217-currency-codes.html",
+      "documentation_url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "formats": [],
+      "constraints": [
+        "Currency and date normalization handled in quantities.",
+        "No automatic FX rates or guessed currency from dollar sign."
+      ]
+    },
+    "cdisc_ct": {
+      "requires_entitlement": false,
+      "data_license": "Controlled Terminology freely available via NCI EVS / NCIt",
+      "license_url": "https://www.cancer.gov/about-nci/organization/cbiit/data-standards/cdisc",
+      "documentation_url": "https://www.cdisc.org/standards/terminology/controlled-terminology",
+      "formats": [],
+      "constraints": [
+        "No claim that all CDISC products or questionnaires have the same license.",
+        "Use typed NCIt OBOGraph projections or explicit curated contract records."
+      ]
+    }
+  }
+}

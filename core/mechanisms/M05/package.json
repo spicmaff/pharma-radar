@@ -1,0 +1,39 @@
+{
+  "acceptance_ids": [
+    "AT-IMPL-M05"
+  ],
+  "depends_on": [
+    "T-RAW",
+    "T-CAP-AT06"
+  ],
+  "id": "T-IMPL-M05",
+  "implementation": [
+    {
+      "bytes": 83431,
+      "path": "discovery_ext.py",
+      "root": "repo",
+      "sha256": "eebc0670e53ce36bb780e87ff921fc2903505f6c770e9c3cee8423395dfbcaa2"
+    },
+    {
+      "bytes": 27315,
+      "path": "test_discovery_ext.py",
+      "root": "repo",
+      "sha256": "7e3f33fb62f1d505afd50a89e987d44c2a9151216f490a2b3594da0866154eaf"
+    },
+    {
+      "bytes": 33421,
+      "path": "run_evidence.py",
+      "root": "repo",
+      "sha256": "a75f0551dcf9dc21981160c11288a527e6f5d6b0c0ef112b879ae9a0c28ad33e"
+    }
+  ],
+  "owner_role": "mechanism:M05",
+  "paths": [
+    "core/mechanisms/M05",
+    "validation/IMPL-M05"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Temporal evidence · runtime mechanism",
+  "version": "sha256:20e171f67aeb3854336af4fc64598e389f17b4aa0976394ffa682a09ddadd168"
+}

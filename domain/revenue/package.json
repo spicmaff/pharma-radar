@@ -1,0 +1,56 @@
+{
+  "acceptance_ids": [
+    "AT-PRICE"
+  ],
+  "depends_on": [
+    "T-CAL"
+  ],
+  "id": "T-PRICE",
+  "implementation": [
+    {
+      "bytes": 17835,
+      "path": "price_bridge.py",
+      "root": "repo",
+      "sha256": "c540db3bf727aa69ec318d65a1c01132ef0df17eed0fb1dd75370e47279ed559"
+    },
+    {
+      "bytes": 4042,
+      "path": "price_projection.py",
+      "root": "repo",
+      "sha256": "940c191407237a581c978529ff6b10da5a2a28f33f7c00870138386255d1442c"
+    },
+    {
+      "bytes": 31569,
+      "path": "economics_ext.py",
+      "root": "repo",
+      "sha256": "dcd7b4a798887dfba988e98732ea7a460b0773f27bc06087d6bb1f0f18258a6c"
+    },
+    {
+      "bytes": 22294,
+      "path": "economics_ledger.py",
+      "root": "repo",
+      "sha256": "1c5182a773094fee2f9bce3caaaab2c89603bb5c7397e4c30ed3fb7a6b9e59e6"
+    },
+    {
+      "bytes": 8587,
+      "path": "test_price_bridge.py",
+      "root": "repo",
+      "sha256": "0854f15163b1c621a9fe459ad323923e9c634208eceae333fe1412e21b03d575"
+    },
+    {
+      "bytes": 1930,
+      "path": "test_price_projection.py",
+      "root": "repo",
+      "sha256": "d526fb4ec1a4113190aa7ccaf6182918a4cbc4c6b338ae60d061e5f1f8e80191"
+    }
+  ],
+  "owner_role": "economics",
+  "paths": [
+    "domain/revenue",
+    "validation/PRICE"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Цена, нетто-выручка и производственные потоки",
+  "version": "sha256:a78d14cf870a59fe0961b57dbdae2d2ddb6f742f5dbfcd155c6a8c64cf7f6f80"
+}

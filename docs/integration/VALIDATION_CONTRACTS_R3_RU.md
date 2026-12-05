@@ -1,0 +1,21 @@
+# Совместимость независимого engineering audit с расширенным конвейером
+
+Изменения относятся к структурной проверке, фактическим вызовам и происхождению артефактов. Они не добавляют клинических эталонов, экспертной оценки, gold-доступа или результатов сравнения с ChatGPT. Замороженные Pro7 protocol/runner/scorer остаются неизменными.
+
+runtime_audit требует полные input_sha256, result_sha256 и method_manifest_sha256 как для invoked scientific executions, так и для cached scientific receipts. Состояние availability не может заявлять invocation. Guard распространяется на фактические science.execute receipts внутри native continuation. Сохранённые r2 результаты не переписаны: повторная проверка FULL с новым guard тоже выявляла отсутствовавшие cold/cached validation hashes.
+
+Python observer учитывает реальные function entry/return. Определение класса теперь исключено через CO_NEWLOCALS, поэтому регистрация tool class не считается использованием научного инструмента. Фильтрация не меняет SHA, counts или значения реальных функций. Новые source/admission/native модули попадают в integration_dispatch, semantic predicate helpers — в semantic_scope.
+
+Проверка candidate scope учитывает targets, product_logic=any, явно объявленные наиболее конкретные подтипы и candidate-level cell_origin/therapy_setting. Каждый обязательный предикат должен присутствовать у каждого source view ровно один раз с passed=true, status=verified и ссылкой на исходные данные. Дочерние car_t/car_nk/til относятся к cell; adc/bispecific_antibody — к antibody. Это отдельный declared subtype contract аудитора, а не вызов фильтра производителя.
+
+Native model tokens разделяются по measurement_level. run_aggregate и query_budget_aggregate сохраняются в отчёте отдельно и не суммируются с индивидуальными вызовами. model_call дедуплицируется по measurement_id; конфликт одного ID и разных tokens — ошибка. current/cached_prior остаются различимыми. Явно не выполненный preflight даёт current=0; timeout с неизвестным выполнением оставляет null. Отсутствие per-call rows для native IDs делает общий current-query total неизвестным, даже если cumulative report содержит aggregate. Резерв бюджета не выдаётся за измеренное потребление.
+
+Publication source audit отдельно вызывает verify_attached для повторного разбора сохранённых original bytes и проверяет PMID/document binding, raw/parsed/extraction hashes и semantic interpretation hash. PMID не становится NCT и не устанавливает независимость двух исследований. Источники и claimed inputs сохраняются в raw_publication_documents Pro7 adapter, но без заранее объявленных JSON-pointer bindings массивы numbers/facts остаются незаполненными. В normalization.unmapped_public_answer_fields явно перечислены публичные поля, для которых bindings не заданы; interpretation и analysis obligations сохраняются отдельно от утверждений об их выполнении.
+
+regulatory_evidence проверяется против исходного admitted query event: proof/event hashes, собственное имя/бренд/BLA/дата, буквальное исходное показание и цитаты. Связанный NCT сохраняет clinical_effect_attribution=false. Непроверенные WHO INN, права, производственная эквивалентность или клинический эффект из FDA-письма не выводятся.
+
+Явный trace contract содержит 15 полей: прежние 13, publication_evidence и regulatory_evidence. Производитель по-прежнему должен хранить их вне frozen baseline trace и привязывать в research_trace. Existing mutation tests применяются к каждому полю; изменения не ослабляют проверки tampering и historical inline compatibility.
+
+В qa/validation-compat-tests-r2.log зафиксированы 53/53 PASS: 41 прежняя+cached-binding проверки и 12 новых contract mutations. Это tests аудиторского слоя с явно синтетическими accounting/source envelopes. Финальный assembled/sealed candidate должен отдельно пройти целевую проверку trace и обычный live pipeline. Старые sealed audit r5/r6, browser receipts и Pro7 diagnostic attempts остаются историческими результатами своих точных SHA.
+
+Минимальные отрицательные проверки regulatory projection отдельно меняют дату, текст исходного показания и PDF SHA в буквальной цитате; все изменения отклоняются без сетевого доступа. Raw PDF tampering и полностью пересчитанный JSON proof независимо проверяются source/admission tests.

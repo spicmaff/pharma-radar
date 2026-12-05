@@ -1,0 +1,88 @@
+{
+  "module": "invoice_collection_v1",
+  "family": "invoice_collection",
+  "title": "Поступление по отгруженным упаковкам",
+  "unit": "RUB",
+  "inputs": [
+    [
+      "shipped",
+      "Фактически отгружено, уп.",
+      100
+    ],
+    [
+      "net_price",
+      "Чистая цена за упаковку без НДС, RUB/уп.",
+      1000
+    ],
+    [
+      "paid_fraction",
+      "Оплаченная доля конкретной отгрузки",
+      0.8
+    ]
+  ],
+  "contract": {
+    "input_units": {
+      "shipped": "pack",
+      "net_price": "RUB/pack",
+      "paid_fraction": "fraction"
+    },
+    "output_unit": "RUB"
+  },
+  "formula": [
+    "mul",
+    [
+      "mul",
+      "shipped",
+      "net_price"
+    ],
+    "paid_fraction"
+  ],
+  "requires": [
+    [
+      "fraction",
+      "paid_fraction"
+    ]
+  ],
+  "tests": [
+    {
+      "values": {
+        "shipped": 100,
+        "net_price": 1000,
+        "paid_fraction": 0.8
+      },
+      "expected": 80000
+    },
+    {
+      "values": {
+        "shipped": 7,
+        "net_price": 12.5,
+        "paid_fraction": 1
+      },
+      "expected": 87.5
+    },
+    {
+      "values": {
+        "shipped": 12,
+        "net_price": 40000,
+        "paid_fraction": 0
+      },
+      "expected": 0
+    },
+    {
+      "values": {
+        "shipped": 0,
+        "net_price": 40000,
+        "paid_fraction": 0.75
+      },
+      "expected": 0
+    },
+    {
+      "values": {
+        "shipped": 3,
+        "net_price": 20,
+        "paid_fraction": 1.2
+      },
+      "expected": null
+    }
+  ]
+}

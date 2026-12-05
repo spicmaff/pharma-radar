@@ -1,0 +1,45 @@
+{
+  "acceptance_ids": [
+    "AT-METHOD-M06"
+  ],
+  "depends_on": [
+    "T-BIND",
+    "T-BENCH"
+  ],
+  "id": "T-METHOD-M06",
+  "implementation": [
+    {
+      "bytes": 56002,
+      "path": "decision_lab.py",
+      "root": "repo",
+      "sha256": "0f83da5107cc063037add4686030a5b2beb99185f4a1538c8f003cb2cf6dd0f6"
+    },
+    {
+      "bytes": 14415,
+      "path": "bounded_outcomes.py",
+      "root": "repo",
+      "sha256": "a0dd187fa40e28050fa1df4a6df11292fc661f4c0756ad25240e2eef4b8de452"
+    },
+    {
+      "bytes": 11234,
+      "path": "static/bounded_method.js",
+      "root": "repo",
+      "sha256": "70aa7b080bc57b8c2c1bf04f8eec4a3b05316856b585d2de5835c4e89e7d8715"
+    },
+    {
+      "bytes": 13421,
+      "path": "test_bounded_outcomes.py",
+      "root": "repo",
+      "sha256": "d89a35243019f2cad44dbb96047cfe0958f720e12552692c526c5c1df308efbc"
+    }
+  ],
+  "owner_role": "method:M06",
+  "paths": [
+    "methods/M06",
+    "validation/METHOD-M06"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "M06 · Частичная идентификация и непараметрические границы Мански",
+  "version": "sha256:1fe743d7ae45edc48b644dce7dc3f515f2ac5964052084956b83305b194fb25c"
+}

@@ -1,0 +1,64 @@
+.fex{--fx1:#dffc84;--fx2:#7edbcc;--fx3:#ffaf8b;--fx4:#c5b6ff;--fxdim:#afc2bd;--fxline:#344542;--fxbg:#101817;--fxpanel:#182220;--fxmono:ui-monospace,"SFMono-Regular",Consolas,monospace;color:#f5f6ed;background:var(--fxbg);font:15px/1.52 "Segoe UI",Arial,sans-serif;text-align:left;max-width:1260px;margin:0 auto;overflow-wrap:anywhere;isolation:isolate}
+.fex *{box-sizing:border-box;min-width:0}
+.fex .fxbar,.fex .fxnav,.fex .fxrow,.fex .fxkey{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.fex .fxbar,.fex .fxrow{justify-content:space-between}
+.fex .fxnav{gap:4px;padding:6px 0 12px;border-bottom:1px solid var(--fxline);margin-bottom:21px}
+.fex button,.fex input[type=search],.fex select{font:inherit;font-size:14px;line-height:1.35;color:inherit;background:#192522;border:1px solid var(--fxline);border-radius:5px;cursor:pointer;padding:9px 13px;margin:0;min-height:39px;max-width:100%;width:auto;letter-spacing:normal;text-transform:none}
+.fex .fxnav button{border-color:transparent;background:transparent;color:var(--fxdim)}
+.fex button:hover,.fex .fxnav button:hover,.fex summary:hover,.fex a:hover{color:var(--fx1);border-color:var(--fx1)}
+.fex button[aria-pressed=true]{background:var(--fx1);color:#131d15;font-weight:650}
+.fex :focus-visible{outline:2px solid var(--fx2);outline-offset:3px}
+.fex h2,.fex h3,.fex p{margin:0;letter-spacing:normal;color:inherit}
+.fex h2{font-size:clamp(27px,3.4vw,48px);line-height:1.1;letter-spacing:-.043em;margin:9px 0}
+.fex h3{font-size:clamp(18px,2vw,24px);line-height:1.2;letter-spacing:-.025em;margin:5px 0 15px}
+.fex p{font-size:15px;color:var(--fxdim);line-height:1.55;max-width:850px;margin:6px 0 14px}
+.fex .fxcap,.fex .fxsrc,.fex .fxnote,.fex .fxkey,.fex output{font:12px/1.5 var(--fxmono);color:var(--fxdim)}
+.fex .fxcap{color:var(--fx1);letter-spacing:.075em;text-transform:uppercase}
+.fex .fxhead{margin:20px 0}
+.fex .fxgrid,.fex .fxstats,.fex .fxpair,.fex .fxcontrols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(245px,1fr);gap:16px;align-items:start;margin:18px 0}
+.fex .fxstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fex .fxpair,.fex .fxcontrols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fex .fxblock{padding:clamp(14px,2.1vw,26px);background:var(--fxpanel);border-radius:7px}
+.fex .fxstat{padding:12px 0 8px;border-top:2px solid var(--fxaccent,var(--fx1))}
+.fex .fxstat b,.fex .fxbig{display:block;font-size:clamp(22px,3.45vw,48px);font-weight:650;line-height:1.18;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--fxaccent,var(--fx1))}
+.fex .fxstat span,.fex label{font-size:14px;color:var(--fxdim)}
+.fex .fxstat:nth-child(2){--fxaccent:var(--fx2)}
+.fex .fxstat:nth-child(3){--fxaccent:var(--fx4)}
+.fex .fxchart{display:block;width:100%;max-width:none;height:auto;margin:14px auto;overflow:visible}
+.fex .fxchart text{font-family:var(--fxmono);font-size:13px;fill:#c6d5d0}
+.fex .fxchart .fxnum{fill:var(--fx1);font-weight:bold;font-size:15px}
+.fex .fxnote{margin:8px 0 0}
+.fex .fxsrc{display:block;margin:12px 0 2px;color:#a8c3bd}
+.fex a{color:var(--fx2);text-decoration:underline;text-underline-offset:3px}
+.fex .fxcontrol{display:block;margin:10px 0}
+.fex .fxcontrol output{color:var(--fx1);font-size:14px}
+.fex .fxcontrol input[type=range]{width:100%;padding:0;border:0;display:block;height:24px;accent-color:var(--fx1);cursor:pointer;margin:4px 0;background:transparent}
+.fex .fxquote{border-left:3px solid var(--fx3);padding:8px 0 8px 16px;margin:15px 0;color:#ffdbcb}
+.fex details{border:0;border-top:1px solid var(--fxline);border-radius:0;padding:0;margin:12px 0;background:transparent}
+.fex summary{cursor:pointer;padding:14px 0;color:#e4eee7;font-size:15px;line-height:1.4}
+.fex .fxrecord{padding:12px 0;border-bottom:1px solid var(--fxline)}
+.fex .fxrecord:last-child{border-bottom:0}
+.fex .fxrecord strong{color:var(--fx1);font-weight:550;font-variant-numeric:tabular-nums}
+.fex .fxrecord p{margin:4px 0;font-size:14px}
+.fex .fxkey i{display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--fxaccent);border-radius:2px}
+.fex .fxkey{align-items:baseline;gap:8px 16px}
+.fex .fxrow>input[type=search]{flex:1 1 240px;cursor:text}
+.fex .fxtable{max-height:450px;overflow:auto;margin:12px 0;scrollbar-color:var(--fxline) var(--fxbg)}
+.fex table{width:100%;margin:0;border-collapse:collapse;font-size:14px;table-layout:fixed;text-align:left}
+.fex th,.fex td{padding:9px 6px;text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top;line-height:1.4;border-bottom:1px solid var(--fxline)}
+.fex th{position:sticky;top:0;background:#1e2e2a;color:var(--fxdim);font-size:12px;font-weight:500;z-index:1}
+.fex td button{white-space:normal;text-align:left;background:transparent;color:var(--fx2);padding:3px 6px;min-height:32px;border:1px solid transparent}
+.fex tr.fxsel{background:#23352f}
+.fex .fxdetail{border-top:2px solid var(--fx2);padding-top:15px}
+.fex .fxdetail b{display:block;font-size:13px;color:var(--fx2);margin-top:10px}
+.fex .fxdetail p{font-size:14px;margin:3px 0}
+.fex .fxswatches{display:flex;gap:3px;border-radius:3px;overflow:hidden;height:16px;margin:10px 0 14px}
+.fex .fxswatches i{display:block}
+.fex .fxfooter{margin:22px 0 14px}
+.fex .fxheat{display:grid;grid-template-columns:64px minmax(0,1fr) 54px;align-items:center;gap:9px;font:12px var(--fxmono);margin-bottom:7px}
+.fex .fxheat svg{display:block;width:100%;height:15px;margin:0}
+.fex .fxheat span:last-child{text-align:right;color:var(--fx2)}
+.fex [hidden]{display:none!important}
+@media(max-width:830px){.fex .fxgrid{grid-template-columns:1fr}.fex .fxnav button{flex:1 1 43%}.fex .fxnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.fex .fxpair,.fex .fxcontrols{grid-template-columns:1fr;gap:4px}.fex .fxstats{gap:7px}.fex .fxstat span{font-size:12px}.fex .fxstat b{font-size:clamp(17px,5vw,24px)}.fex .fxcap{font-size:11px}.fex .fxnav button{padding:9px 5px;font-size:13px}.fex .fxblock{padding:13px}.fex .fxkey{font-size:11px}.fex .fxchart text{font-size:16px}.fex .fxrow select{width:100%}.fex .fxtable{max-height:310px}.fex th,.fex td{font-size:12px;padding:8px 3px}.fex td button{font-size:13px;padding:2px}.fex .fxstat b{letter-spacing:-.04em}.fex .fxgrid:has(.fxdetail){gap:8px}}
+@media print{.fex .fxnav,.fex button,.fex input{display:none}.fex .fxtable{max-height:none;overflow:visible}.fex{print-color-adjust:exact}}

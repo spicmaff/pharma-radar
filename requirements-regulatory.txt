@@ -1,0 +1,2 @@
+# Optional original regulatory PDF parsing in the isolated runtime only.
+pypdf==7.2.0

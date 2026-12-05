@@ -1,0 +1,119 @@
+{
+  "schema_version": "biomedical-normalization/1.0.0",
+  "entities": [
+    {
+      "id": "RXNORM:1597582",
+      "kind": "molecule",
+      "label": "olaparib",
+      "aliases": [],
+      "identifiers": [
+        {
+          "namespace": "RXNORM",
+          "value": "1597582",
+          "status": "verified",
+          "scope": "IN"
+        }
+      ],
+      "attributes": {
+        "native_term_type": "IN",
+        "granularity": "ingredient",
+        "record_status": "active",
+        "identity_eligible": true,
+        "source_locators": [
+          "/properties"
+        ],
+        "suppressed_atoms": [],
+        "composition_not_inferred": false,
+        "source_locator": "RXCUI:1597582",
+        "provider": "rxnorm",
+        "snapshot_sha256": "73e0491cb0fab747eb394890c8d53b78ff9075c2628a500e3d9d849021b1f29e"
+      },
+      "source_ids": [
+        "public-smoke:rxnorm"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "public-smoke:rxnorm",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597582/properties.json",
+      "version": "retrieval-snapshot:2026-12-04T13:24:09.708220+00:00",
+      "version_kind": "retrieval_snapshot_not_ontology_release",
+      "available_at": "2026-12-04T13:24:09.708220+00:00",
+      "availability_basis": "first_known_to_this_probe_not_first_publication",
+      "retrieved_at": "2026-12-04T13:24:09.708220+00:00",
+      "license": "NLM-RXNORM-public-domain",
+      "status": "verified",
+      "sha256": "73e0491cb0fab747eb394890c8d53b78ff9075c2628a500e3d9d849021b1f29e",
+      "http": {
+        "status": 200,
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597582/properties.json",
+        "content_type": "application/json;charset=utf-8",
+        "etag": "W/\"20AA_261102F;1793130400;3.1.358\""
+      },
+      "hash_basis": "original_bytes",
+      "adapter_version": "standards-adapters/1.0.0"
+    }
+  ],
+  "relations": [],
+  "diagnostics": [],
+  "rejected_records": [],
+  "raw_import": {
+    "provider": "rxnorm",
+    "adapter_version": "standards-adapters/1.0.0",
+    "sha256": "73e0491cb0fab747eb394890c8d53b78ff9075c2628a500e3d9d849021b1f29e",
+    "hash_basis": "original_bytes",
+    "payload": {
+      "encoding": "base64",
+      "value": "eyJwcm9wZXJ0aWVzIjp7InJ4Y3VpIjoiMTU5NzU4MiIsIm5hbWUiOiJvbGFwYXJpYiIsInN5bm9ueW0iOiIiLCJ0dHkiOiJJTiIsImxhbmd1YWdlIjoiRU5HIiwic3VwcHJlc3MiOiJOIiwidW1sc2N1aSI6IiJ9fQ=="
+    },
+    "byte_length": 121,
+    "source_input": {
+      "id": "public-smoke:rxnorm",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597582/properties.json",
+      "version": "retrieval-snapshot:2026-12-04T13:24:09.708220+00:00",
+      "version_kind": "retrieval_snapshot_not_ontology_release",
+      "available_at": "2026-12-04T13:24:09.708220+00:00",
+      "availability_basis": "first_known_to_this_probe_not_first_publication",
+      "retrieved_at": "2026-12-04T13:24:09.708220+00:00",
+      "license": "NLM-RXNORM-public-domain",
+      "status": "verified",
+      "sha256": "73e0491cb0fab747eb394890c8d53b78ff9075c2628a500e3d9d849021b1f29e",
+      "http": {
+        "status": 200,
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597582/properties.json",
+        "content_type": "application/json;charset=utf-8",
+        "etag": "W/\"20AA_261102F;1793130400;3.1.358\""
+      }
+    },
+    "preservation": "complete_input; projected fields do not replace the snapshot",
+    "verification": "provenance status supplied by caller; adapter verifies format and hash only",
+    "policy_version": "standards-policy/1.0.0",
+    "policy": {
+      "requires_entitlement": false,
+      "data_license": "NLM RXNORM normalized names/codes public domain; full release has additional sources",
+      "license_url": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/termsofservice.html",
+      "documentation_url": "https://www.nlm.nih.gov/research/umls/rxnorm/docs/appendix5.html",
+      "formats": [
+        "RXNCONSO.RRF",
+        "RXNCONSO row JSON",
+        "headered RXNCONSO TSV",
+        "RxNav getRxConceptProperties JSON"
+      ],
+      "constraints": [
+        "Only SAB=RXNORM and LAT=ENG projected.",
+        "Full distribution access requires UMLS account/license.",
+        "Proprietary SAB rows refused regardless of source verified status.",
+        "TTY granularity and SUPPRESS preserved; RXNREL and other arbitrary RxNav response shapes not implemented."
+      ],
+      "properties_api_documentation": "https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getRxConceptProperties.html"
+    }
+  },
+  "import_status": "accepted",
+  "summary": {
+    "entities": 1,
+    "relations": 0,
+    "rejected_records": 0,
+    "complete_payload_preserved": true
+  }
+}

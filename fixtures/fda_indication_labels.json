@@ -1,0 +1,50 @@
+[
+  {
+    "application": "218881",
+    "product_no": "001",
+    "form": "TABLET;ORAL",
+    "registry_ingredient": "IMLUNESTRANT TOSYLATE",
+    "brand": "INLURIYO",
+    "active_moiety": "imlunestrant",
+    "jurisdiction": "US",
+    "available_by": "2025-09-25",
+    "identity_source": {
+      "title": "FDA, инструкция Inluriyo 2025 года",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/218881s000lbl.pdf",
+      "locator": "NDA 218881, Reference ID 5665612, §§ 1, 11, 14"
+    },
+    "actions": [
+      {
+        "submission": "ORIG",
+        "date": "2025-09-25",
+        "regimen": [
+          "imlunestrant"
+        ],
+        "source": {
+          "title": "FDA, одобрение имлунестранта",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-imlunestrant-er-positive-her2-negative-esr1-mutated-advanced-or-metastatic-breast",
+          "locator": "Первый абзац, раздел Efficacy and Safety"
+        },
+        "status": "approved",
+        "nct": "NCT04975308",
+        "population": "Взрослые с распространённым или метастатическим ER-положительным, HER2-отрицательным, ESR1-мутированным раком молочной железы и прогрессированием после как минимум одной линии эндокринной терапии."
+      },
+      {
+        "submission": "SUPPL",
+        "date": "2026-09-18",
+        "regimen": [
+          "imlunestrant",
+          "abemaciclib"
+        ],
+        "source": {
+          "title": "FDA, одобрение комбинации имлунестранта с абемациклибом",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-imlunestrant-combination-abemaciclib-er-positive-her2-negative-esr1-mutated-advanced-or",
+          "locator": "Первый абзац, раздел Efficacy and Safety"
+        },
+        "status": "approved",
+        "nct": "NCT04975308",
+        "population": "Взрослые с распространённым или метастатическим ER-положительным, HER2-отрицательным, ESR1-мутированным раком молочной железы и прогрессированием после как минимум одной линии эндокринной терапии."
+      }
+    ]
+  }
+]

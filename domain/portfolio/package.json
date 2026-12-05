@@ -1,0 +1,38 @@
+{
+  "acceptance_ids": [
+    "AT-PORT"
+  ],
+  "depends_on": [
+    "T-ROUTE"
+  ],
+  "id": "T-PORT",
+  "implementation": [
+    {
+      "bytes": 31569,
+      "path": "economics_ext.py",
+      "root": "repo",
+      "sha256": "dcd7b4a798887dfba988e98732ea7a460b0773f27bc06087d6bb1f0f18258a6c"
+    },
+    {
+      "bytes": 192,
+      "path": "fixtures/portfolio_combinations.csv",
+      "root": "repo",
+      "sha256": "4ad1bb5d2cb6b6d63ed85635df0a039b148a2ac9357c9dbfd51968093bec1478"
+    },
+    {
+      "bytes": 20240,
+      "path": "test_economics_ext.py",
+      "root": "repo",
+      "sha256": "18224ff39f7af613faf1e0bf98822fef35b00839a942673a7ff4906ea371907e"
+    }
+  ],
+  "owner_role": "decision",
+  "paths": [
+    "domain/portfolio",
+    "validation/PORT"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Портфель по совместным ограничениям",
+  "version": "sha256:2c61bcc6723e02a2965669850c44a9be8d2690c85c7d022b20892c6e8cab6369"
+}

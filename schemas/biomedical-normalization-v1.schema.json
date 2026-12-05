@@ -1,0 +1,876 @@
+{
+  "$defs": {
+    "candidate": {
+      "properties": {
+        "entity_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "evidence_source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "kind": {
+          "enum": [
+            "molecule",
+            "product",
+            "formulation",
+            "combination",
+            "target",
+            "mechanism",
+            "indication",
+            "biomarker",
+            "cohort",
+            "therapy_line",
+            "protocol",
+            "study_arm",
+            "outcome",
+            "territory",
+            "source",
+            "date"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "name_source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "type": "object"
+    },
+    "claim": {
+      "properties": {
+        "context_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "mention_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "normalized": {
+          "type": "object"
+        },
+        "raw": {},
+        "related_claim_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "context_id",
+        "source_id",
+        "locator",
+        "raw"
+      ],
+      "type": "object"
+    },
+    "context": {
+      "properties": {
+        "claim_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "evidence_transfer_allowed": {
+          "type": "boolean"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "mention_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "slots": {
+          "additionalProperties": false,
+          "properties": {
+            "biomarker": {
+              "$ref": "#/$defs/slot"
+            },
+            "cohort": {
+              "$ref": "#/$defs/slot"
+            },
+            "combination": {
+              "$ref": "#/$defs/slot"
+            },
+            "date": {
+              "$ref": "#/$defs/slot"
+            },
+            "formulation": {
+              "$ref": "#/$defs/slot"
+            },
+            "indication": {
+              "$ref": "#/$defs/slot"
+            },
+            "mechanism": {
+              "$ref": "#/$defs/slot"
+            },
+            "molecule": {
+              "$ref": "#/$defs/slot"
+            },
+            "outcome": {
+              "$ref": "#/$defs/slot"
+            },
+            "product": {
+              "$ref": "#/$defs/slot"
+            },
+            "protocol": {
+              "$ref": "#/$defs/slot"
+            },
+            "source": {
+              "$ref": "#/$defs/slot"
+            },
+            "study_arm": {
+              "$ref": "#/$defs/slot"
+            },
+            "target": {
+              "$ref": "#/$defs/slot"
+            },
+            "territory": {
+              "$ref": "#/$defs/slot"
+            },
+            "therapy_line": {
+              "$ref": "#/$defs/slot"
+            }
+          },
+          "required": [
+            "molecule",
+            "product",
+            "formulation",
+            "combination",
+            "target",
+            "mechanism",
+            "indication",
+            "biomarker",
+            "cohort",
+            "therapy_line",
+            "protocol",
+            "study_arm",
+            "outcome",
+            "territory",
+            "source",
+            "date"
+          ],
+          "type": "object"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "required": [
+        "id",
+        "slots",
+        "evidence_transfer_allowed"
+      ],
+      "type": "object"
+    },
+    "entity": {
+      "properties": {
+        "aliases": {
+          "items": {
+            "properties": {
+              "language": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "relation": {
+                "enum": [
+                  "exact",
+                  "related",
+                  "broad",
+                  "narrow",
+                  "unverified"
+                ]
+              },
+              "source_ids": {
+                "$ref": "#/$defs/refs"
+              },
+              "text": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "relation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "identifiers": {
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "molecule",
+            "product",
+            "formulation",
+            "combination",
+            "target",
+            "mechanism",
+            "indication",
+            "biomarker",
+            "cohort",
+            "therapy_line",
+            "protocol",
+            "study_arm",
+            "outcome",
+            "territory",
+            "source",
+            "date"
+          ]
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "properties": {
+        "namespace": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "asserted",
+            "obsolete"
+          ]
+        },
+        "value": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "value"
+      ],
+      "type": "object"
+    },
+    "mention": {
+      "properties": {
+        "attributes": {
+          "type": "object"
+        },
+        "claim_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "context_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "context_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "molecule",
+            "product",
+            "formulation",
+            "combination",
+            "target",
+            "mechanism",
+            "indication",
+            "biomarker",
+            "cohort",
+            "therapy_line",
+            "protocol",
+            "study_arm",
+            "outcome",
+            "territory",
+            "source",
+            "date"
+          ]
+        },
+        "locator": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "raw": {},
+        "resolution": {
+          "$ref": "#/$defs/resolution"
+        },
+        "source_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "kind",
+        "raw",
+        "source_id",
+        "source_version",
+        "locator"
+      ],
+      "type": "object"
+    },
+    "raw_import": {
+      "properties": {
+        "byte_length": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hash_basis": {
+          "enum": [
+            "original_bytes",
+            "original_utf8",
+            "canonical_json_utf8"
+          ]
+        },
+        "payload": {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "enum": [
+                      "base64",
+                      "utf-8"
+                    ]
+                  }
+                },
+                "required": [
+                  "encoding"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "encoding": {
+              "enum": [
+                "base64",
+                "utf-8",
+                "json"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "encoding",
+            "value"
+          ],
+          "type": "object"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "hash_basis",
+        "byte_length",
+        "payload"
+      ],
+      "type": "object"
+    },
+    "refs": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "relation": {
+      "properties": {
+        "external": {
+          "type": "boolean"
+        },
+        "object": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "predicate": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "subject": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "object",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "resolution": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical_id": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "canonical_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "canonical_id": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "canonical_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/candidate"
+          },
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/candidate"
+          },
+          "type": "array"
+        },
+        "canonical_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unresolved",
+            "conflict"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "slot": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_ids": {
+                "const": []
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "entity_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "mention_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "ambiguous",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "entity_ids",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "license": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "url": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "version": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "available_at": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^(?!0000)[0-9]{4}$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "format": "date",
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "format": "date-time",
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$(?![\\s\\S])",
+              "type": "string"
+            }
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "language": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "record_status": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "retracted": {
+          "type": "boolean"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^(?!0000)[0-9]{4}$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "format": "date",
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "format": "date-time",
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$(?![\\s\\S])",
+              "type": "string"
+            }
+          ]
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "withdrawn"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "version",
+        "available_at",
+        "license",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:pharma-radar:biomedical-normalization:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "JSON Schema structural validation must assert formats. Cross-record references and snapshot hashes additionally require validate_catalog or validate_bundle. Explicit null availability never authorizes identity.",
+  "properties": {
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "type": "array"
+    },
+    "contexts": {
+      "items": {
+        "$ref": "#/$defs/context"
+      },
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/entity"
+      },
+      "type": "array"
+    },
+    "manifest": {
+      "properties": {
+        "input_canonical_sha256": {
+          "pattern": "^[a-f0-9]{64}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "raw_retained": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mentions": {
+      "items": {
+        "$ref": "#/$defs/mention"
+      },
+      "type": "array"
+    },
+    "raw": {},
+    "raw_import": {
+      "$ref": "#/$defs/raw_import"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "biomedical-normalization/1.0.0"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "entities",
+    "sources",
+    "relations"
+  ],
+  "title": "PHARMA RADAR biomedical normalization catalog and evidence bundle",
+  "type": "object"
+}

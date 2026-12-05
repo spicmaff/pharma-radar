@@ -1,0 +1,50 @@
+{
+  "acceptance_ids": [
+    "AT-CAL"
+  ],
+  "depends_on": [
+    "T-POP"
+  ],
+  "id": "T-CAL",
+  "implementation": [
+    {
+      "bytes": 31569,
+      "path": "economics_ext.py",
+      "root": "repo",
+      "sha256": "dcd7b4a798887dfba988e98732ea7a460b0773f27bc06087d6bb1f0f18258a6c"
+    },
+    {
+      "bytes": 22294,
+      "path": "economics_ledger.py",
+      "root": "repo",
+      "sha256": "1c5182a773094fee2f9bce3caaaab2c89603bb5c7397e4c30ed3fb7a6b9e59e6"
+    },
+    {
+      "bytes": 8217,
+      "path": "fixtures/cohort_calendar.csv",
+      "root": "repo",
+      "sha256": "306df30839041de6dd38ade97b06d24c99cea41e1359e4eb2e8eba3677bb91d4"
+    },
+    {
+      "bytes": 308,
+      "path": "fixtures/economics_scenarios.csv",
+      "root": "repo",
+      "sha256": "376b2329b923ebb8a7a881b64317d86271106f5f3b69967110298874ae2e68b8"
+    },
+    {
+      "bytes": 20240,
+      "path": "test_economics_ext.py",
+      "root": "repo",
+      "sha256": "18224ff39f7af613faf1e0bf98822fef35b00839a942673a7ff4906ea371907e"
+    }
+  ],
+  "owner_role": "economics",
+  "paths": [
+    "domain/calendar",
+    "validation/CAL"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Календарь лечения, упаковок и запуска",
+  "version": "sha256:1a719cff4ebccac9680c099066b0b6fa106f0e568b4ee7e132311cc5f4f4cec0"
+}

@@ -1,0 +1,4 @@
+# Optional clinical calculations; installed only in the isolated clinical worktree.
+# Runtime basic binary/KM/Aalen-Johansen calculations remain stdlib-only.
+numpy==2.5.5
+scipy==1.18.1

@@ -1,0 +1,63 @@
+{
+  "schema_version": "historical-forecast-packet-v1",
+  "synthetic_example": true,
+  "mode": "retrospective_reconstruction",
+  "cutoff": "2001-12-31",
+  "target": {
+    "company_id": "company:example",
+    "company_name": "Example Pharma",
+    "asset_id": "drug:ax-1",
+    "asset_name": "AX-1",
+    "indication_id": "condition:demo",
+    "indication_name": "demo disease",
+    "action_scope": "regulatory_submission",
+    "horizon": {
+      "start": "2002-01-01",
+      "end": "2002-12-31"
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "uri": "https://example.invalid/synthetic-plan",
+      "title": "SYNTHETIC contract example; not a historical observation",
+      "published_at": "2001-12-01",
+      "available_at": "2001-12-01",
+      "captured_at": "2026-12-04T00:00:00Z",
+      "source_type": "company_release",
+      "issuer_id": "company:example",
+      "historical_snapshot_verified": false,
+      "text": "Example Pharma plans to submit a regulatory application for AX-1 for demo disease in 2002.",
+      "sha256": "181f2afae21356ee99d5f083feb7b3aee959cd640397d0deaf4afad284d558cb"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "company_plan",
+      "verification": "source_rule",
+      "source_id": "S1",
+      "source_sha256": "181f2afae21356ee99d5f083feb7b3aee959cd640397d0deaf4afad284d558cb",
+      "quote": {
+        "start": 0,
+        "end": 90,
+        "text": "Example Pharma plans to submit a regulatory application for AX-1 for demo disease in 2002."
+      },
+      "company_id": "company:example",
+      "asset_id": "drug:ax-1",
+      "indication_id": "condition:demo",
+      "actor_mention": "Example Pharma",
+      "asset_mention": "AX-1",
+      "indication_mention": "demo disease",
+      "action": "advance",
+      "action_type": "submit_application",
+      "statement_status": "planned",
+      "timeframe": {
+        "text": "in 2002",
+        "start": "2002-01-01",
+        "end": "2002-12-31"
+      },
+      "condition": null
+    }
+  ]
+}

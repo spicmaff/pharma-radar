@@ -1,0 +1,50 @@
+{
+  "acceptance_ids": [
+    "AT-POL-W"
+  ],
+  "depends_on": [
+    "T-BASE",
+    "T-LINE",
+    "T-BENCH",
+    "T-IMPL-M01",
+    "T-IMPL-M03",
+    "T-IMPL-M05",
+    "T-IMPL-M15"
+  ],
+  "id": "T-POL-W",
+  "implementation": [
+    {
+      "bytes": 52286,
+      "path": "run_core.py",
+      "root": "repo",
+      "sha256": "7a327d6b1df0f40bf2fd7042385d8b508a26121810c598c338d96d22bd3d92c0"
+    },
+    {
+      "bytes": 33421,
+      "path": "run_evidence.py",
+      "root": "repo",
+      "sha256": "a75f0551dcf9dc21981160c11288a527e6f5d6b0c0ef112b879ae9a0c28ad33e"
+    },
+    {
+      "bytes": 856,
+      "path": "budget_accounting.py",
+      "root": "repo",
+      "sha256": "072404360272c8a2f60034f91c26519fabb3d4d9193f3348a626338ab06c06f6"
+    },
+    {
+      "bytes": 21912,
+      "path": "test_run_core.py",
+      "root": "repo",
+      "sha256": "b99c8b562da78dc78ad82ac4328b4728691bed583350b20e03c663cbf709f2c9"
+    }
+  ],
+  "owner_role": "runtime",
+  "paths": [
+    "policies/W",
+    "validation/POL-W"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Фиксированная рабочая политика W",
+  "version": "sha256:d44062046c465240901c8c9b36a701085e0178f5ab2f4de98f151eda53aa21de"
+}

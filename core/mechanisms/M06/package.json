@@ -1,0 +1,34 @@
+{
+  "acceptance_ids": [
+    "AT-IMPL-M06"
+  ],
+  "depends_on": [
+    "T-CLIN",
+    "T-EVID",
+    "T-CAP-AT10"
+  ],
+  "id": "T-IMPL-M06",
+  "implementation": [
+    {
+      "bytes": 19799,
+      "path": "claim_comparison.py",
+      "root": "repo",
+      "sha256": "974096b503d47041481757b2af4dce4ae2f5729fe56e50f206a48d90a2982d97"
+    },
+    {
+      "bytes": 12496,
+      "path": "test_claim_comparison.py",
+      "root": "repo",
+      "sha256": "ec3afa7fec626c33bfd7cf1ff31df291eb54fdfc7858199a0877ac0f02899bfd"
+    }
+  ],
+  "owner_role": "mechanism:M06",
+  "paths": [
+    "core/mechanisms/M06",
+    "validation/IMPL-M06"
+  ],
+  "schema": "pharma-radar.code-package/1",
+  "scope": "Versioned file pointers to the running implementation and its fixture or test files. Not a duplicate executable or business release.",
+  "title": "Scoped disagreement · runtime mechanism",
+  "version": "sha256:4af37d7bac37785aad7aec1786dceba3c207d2560ed74d90cdc13a3852c31cad"
+}

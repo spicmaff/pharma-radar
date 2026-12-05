@@ -1,0 +1,137 @@
+{
+  "schema": "semantic-query/1",
+  "status": "admitted",
+  "question": "Разбери olaparib при раке яичников.",
+  "as_of": "2026-12-04",
+  "constraints": [
+    {
+      "id": "c1",
+      "kind": "product",
+      "value": "olaparib",
+      "source": {
+        "start": 8,
+        "end": 16,
+        "text": "olaparib"
+      },
+      "polarity": "include",
+      "enforcement": "post_filter",
+      "ontology_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "disease",
+      "value": "Ovarian Cancer",
+      "source": {
+        "start": 21,
+        "end": 34,
+        "text": "раке яичников"
+      },
+      "polarity": "include",
+      "enforcement": "post_filter",
+      "ontology_ids": [
+        "MESH:D010051"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "kind": "product",
+      "canonical": "olaparib",
+      "term": "olaparib",
+      "ids": [],
+      "source": {
+        "start": 8,
+        "end": 16,
+        "text": "olaparib"
+      },
+      "polarity": "include",
+      "concept_id": "product:olaparib",
+      "mapping_basis": "versioned_query_lexicon"
+    },
+    {
+      "kind": "disease",
+      "canonical": "Ovarian Cancer",
+      "term": "раке яичников",
+      "ids": [
+        "MESH:D010051"
+      ],
+      "source": {
+        "start": 21,
+        "end": 34,
+        "text": "раке яичников"
+      },
+      "polarity": "include",
+      "concept_id": "disease:ovarian-cancer",
+      "mapping_basis": "exact_pinned_mesh_entry"
+    }
+  ],
+  "retrieval": {
+    "text": "(Ovarian Cancer) AND (olaparib)",
+    "conditions": [
+      "Ovarian Cancer"
+    ],
+    "products": [
+      "olaparib"
+    ],
+    "mechanisms": [],
+    "classes": [],
+    "targets": [],
+    "modalities": [],
+    "identifiers": [],
+    "countries": [
+      "US",
+      "JP",
+      "CN"
+    ],
+    "market_countries": [
+      "RU"
+    ],
+    "phases": [],
+    "require_results": false,
+    "start": "1900-01-01",
+    "end": "2026-12-04",
+    "event_classes": [
+      "clinical",
+      "regulatory"
+    ],
+    "date_field": "last_update",
+    "exclusions": [],
+    "phase_combinations": []
+  },
+  "inherited_constraints": [],
+  "unresolved": [],
+  "warnings": [
+    "named_product_or_protocol_available_history_by_default",
+    "default_source_countries_US_JP_CN"
+  ],
+  "clarification": [],
+  "proposals": [],
+  "provenance": {
+    "compiler": "semantic-compiler/1.0",
+    "compiler_sha256": "b3350557d097eb62bb25e4278f676790347a469cf5485cbffbf4116aa29a9b71",
+    "ontology_manifest": {
+      "version": "semantic-lexicon/1",
+      "mesh_version": "2026",
+      "mesh_raw_sha256": "ccd4d0d33bebfd4c836a59e7dd0c635b1d4e20c4f5a6abc55e2eb0ba4c8716dd",
+      "mesh_derived_sha256": "7a455b79b8bf99079008195c08e3f9a91744b5cd5525d05ebc62d2bcac81b31e",
+      "mesh_records": 31110,
+      "curated_concepts": 211,
+      "editorial_translations": true,
+      "identity_decision": false,
+      "code_sha256": "12aa4f1290b4e5f4679002607605fbca8581d2dca8cf170cfd63625c1a4455d7"
+    },
+    "defaults_declared": true,
+    "identity_decision": false
+  },
+  "model_usage": {
+    "qwen": {
+      "status": "not_needed",
+      "calls": 0
+    },
+    "e5": {
+      "status": "not_needed",
+      "calls": 0
+    }
+  },
+  "interpretation_hash": "a7b4809b225171c425d042636782850bfbc7b9933f165f3bee278639f2ef17f6"
+}
